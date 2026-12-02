@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>01 HTML MEDIA STUDIO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700;900&family=Mitr:wght@400;600&family=Prompt:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../00_BOSS_COMMAND_CENTER/index.html">← BOSS COMMAND CENTER</a>
+  <h1>🎬 HTML MEDIA STUDIO</h1>
+  <div class="tabs">
+    <button data-t="A" class="tab">A • ปกสินค้า/ธุรกิจ</button>
+    <button data-t="B" class="tab">B • ดาร์ก/ลึกลับ</button>
+  </div>
+</header>
+<main>
+  <aside id="panel"></aside>
+  <section id="view">
+    <div id="scaler"><div id="stage"></div></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
