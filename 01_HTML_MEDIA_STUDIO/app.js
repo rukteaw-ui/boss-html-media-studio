@@ -149,12 +149,33 @@ async function snap(scale) {
 function save(url, name) { const a = document.createElement("a"); a.href = url; a.download = name; a.click(); }
 const stamp = () => `${CFG.activeTemplate}_${CFG.ratio.replace(":", "x")}_${Date.now()}`;
 
+async function syncToInboxOrDownload(dataUrl, fallbackUrl, name) {
+  try {
+    const res = await fetch("http://localhost:8765/api/export-to-inbox", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: name, data: dataUrl })
+    });
+    if (res.ok) {
+      const out = await res.json();
+      if (out && out.ok) {
+        toast(`✅ ส่ง ${name} เข้า 0. INBOX เรียบร้อย`);
+        return true;
+      }
+    }
+  } catch (_) {}
+  save(fallbackUrl || dataUrl, name);
+  toast(`💾 บันทึก ${name} ลงเครื่องแล้ว (เปิด Command Center เพื่อส่งเข้า 0. INBOX อัตโนมัติ)`);
+  return false;
+}
+
 async function exportPNG() {
   toast("กำลังเรนเดอร์ PNG...");
   tl.pause(tl.duration() - 0.05);
   const c = await snap(1);
-  save(c.toDataURL("image/png"), `thumb_${stamp()}.png`);
-  tl.play(0); toast(`บันทึก PNG ${c.width}x${c.height} แล้ว`);
+  const dataUrl = c.toDataURL("image/png");
+  await syncToInboxOrDownload(dataUrl, dataUrl, `thumb_${stamp()}.png`);
+  tl.play(0);
 }
 
 async function exportVideo() {
@@ -177,8 +198,14 @@ async function exportVideo() {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   }
   rec.stop(); await done;
-  save(URL.createObjectURL(new Blob(chunks, { type: "video/webm" })), `clip_${stamp()}.webm`);
-  toast("บันทึกวิดีโอแล้ว"); render();
+  const blob = new Blob(chunks, { type: "video/webm" });
+  const dataUrl = await new Promise((resolve) => {
+    const r = new FileReader();
+    r.onloadend = () => resolve(r.result);
+    r.readAsDataURL(blob);
+  });
+  await syncToInboxOrDownload(dataUrl, URL.createObjectURL(blob), `clip_${stamp()}.webm`);
+  render();
 }
 
 panel(); render();
