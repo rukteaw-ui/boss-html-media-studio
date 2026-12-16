@@ -243,4 +243,10 @@ function renderLib(){
   const a=document.createElement('a');a.className='btn sm ghost';a.textContent='ดาวน์โหลด';a.href='skills_pack/'+p.id+'/SKILL.md';a.download=p.id+'-SKILL.md';row.appendChild(a);
   L.appendChild(d)})}
 $('ftLine').textContent=SHOP.line;sync();
+const u=new URLSearchParams(location.search).get('unlock');
+if(u&&(u==='bundle'||PAID.includes(u))){
+ store.set([...owned(),...(u==='bundle'?PAID.concat('bundle'):[u])]);
+ sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');openLib();
+ history.replaceState(null,'',location.pathname);
+}
 </script></body></html>
