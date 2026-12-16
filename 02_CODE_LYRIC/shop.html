@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Typer Studio — ทำคลิปข้อความพิมพ์ดีดสไตล์โค้ด</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0d0d14;--card:#15151f;--line:#2a2a3a;--ac:#a855f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e8e8f0;font-family:"Noto Sans Thai",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+nav b{font-size:20px}nav b span{color:var(--ac)}
+.hero{text-align:center;padding:56px 0 32px}
+.hero h1{font-size:40px;margin:0 0 12px;line-height:1.25}
+.hero p{color:#a0a0b8;font-size:18px;max-width:620px;margin:0 auto 24px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:#2b2b3d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.best{border-color:var(--ac);box-shadow:0 0 40px #a855f733}
+.prev{aspect-ratio:16/10;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font:700 22px monospace}
+.n{background:radial-gradient(#2a1647,#05050a);color:#fff;text-shadow:0 0 14px #4ade80}
+.s{background:radial-gradient(#3a200a,#0a0604);color:#fff7ed;text-shadow:0 0 14px #fb923c}
+.c{background:radial-gradient(#06302c,#020a08);color:#d1fae5;text-shadow:0 0 14px #22d3ee}
+.cur{display:inline-block;width:8px;height:1.1em;background:#4ade80;margin-left:4px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.price{font-size:28px;font-weight:800}.price s{font-size:15px;color:#777;font-weight:400}
+.card p{margin:0;color:#a0a0b8;font-size:14px}
+h2{text-align:center;margin:40px 0 8px}
+ul.f{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;color:#c8c8d8}
+footer{text-align:center;color:#6a6a80;font-size:13px;padding:32px 0}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.box{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}
+.box h3{margin:0 0 4px}.box .amt{font-size:28px;font-weight:800;color:#1a4fd8}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:8px;border:2px solid #ddd;border-radius:8px;background:#fff;cursor:pointer;font:inherit}
+.tabs button.on{border-color:#a855f7;background:#f3e8ff}
+.box img,.box canvas{max-width:240px;width:100%}.box small{color:#555;display:block;margin-top:8px}
+.box .btn{margin-top:12px;border:0;cursor:pointer}
+</style></head><body><div class="wrap">
+<nav><b>Typer <span>Studio</span></b><a class="btn alt" href="studio.html">ลองใช้ฟรี</a></nav>
+<section class="hero">
+<h1>ทำคลิปข้อความพิมพ์ดีดสไตล์โค้ด<br>ใน 1 นาที</h1>
+<p>เลือกธีม ใส่ข้อความ เลือกสัดส่วน แล้วดาวน์โหลดวิดีโอพร้อมเสียงพิมพ์คีย์บอร์ด สำหรับ TikTok, Reels, โปรโมชันร้านค้า</p>
+<a class="btn" href="#pricing">ดูแพ็กเกจ</a>
+</section>
+<ul class="f"><li>🎬 ได้ไฟล์วิดีโอพร้อมใช้งาน</li><li>📱 9:16 / 1:1 / 16:9</li><li>⌨️ เสียงพิมพ์คีย์บอร์ด</li><li>🖼 ใส่โลโก้และชื่อแบรนด์ได้</li></ul>
+<h2 id="pricing">เลือกแพ็กเกจ</h2>
+<div class="grid" id="grid"></div>
+<footer>ชำระเงินผ่าน Stripe · PromptPay / บัตร / Google Pay<br>© Typer Studio</footer>
+</div>
+<div class="modal" id="modal"><div class="box">
+<h3 id="mt"></h3><div class="amt" id="ma"></div>
+<div class="tabs"><button id="tp" class="on">PromptPay</button><button id="tt">TrueMoney</button></div>
+<div id="qr"></div>
+<small id="mn"></small>
+<small>โอนแล้วส่ง <b>สลิป</b> พร้อมชื่อแพ็กเกจทาง LINE: <b id="ml"></b> เพื่อรับสิทธิ์ใช้งาน</small>
+<button class="btn" id="mc">ปิด</button></div></div>
+<script src="qrcode.js"></script>
+<script>
+// ===== ตั้งค่าการรับเงิน (ใส่ของคุณเอง) =====
+const PAY={
+ promptpay:'',      // เบอร์พร้อมเพย์ (เช่น 0812345678) หรือเลขบัตรประชาชน 13 หลัก
+ truemoney:'',      // เบอร์ TrueMoney Wallet (ไม่บังคับ)
+ truemoneyQR:'tmn-qr.png',  // พาธรูป QR ของ TrueMoney ถ้ามี เช่น 'tmn-qr.png' (ไม่บังคับ)
+  line:'wiphas'         // LINE ID สำหรับให้ลูกค้าส่งสลิป เช่น '@yourshop'
+};
+function crc16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ppPayload(id,amount){
+ id=id.replace(/\D/g,'');const isPhone=id.length<=10;
+ const tag=isPhone?'01':'02',val=isPhone?'0066'+id.replace(/^0/,''):id;
+ const f=(t,v)=>t+String(v.length).padStart(2,'0')+v;
+ const m=f('00','A000000677010111')+f(tag,val);
+ const body=f('00','01')+f('01','12')+f('29',m)+f('53','764')+f('54',amount.toFixed(2))+f('58','TH')+'6304';
+ return body+crc16(body)}
+function drawQR(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createImgTag(6,8)}
+function openPay(p){
+ const m=document.getElementById('modal');
+ mt.textContent=p.title;ma.textContent=p.price+' บาท';ml.textContent=PAY.line||'(ยังไม่ได้ตั้ง LINE ID)';
+ const show=k=>{tp.classList.toggle('on',k==='pp');tt.classList.toggle('on',k==='tm');
+  if(k==='pp'){qr.innerHTML=PAY.promptpay?drawQR(ppPayload(PAY.promptpay,p.price)):'<p>ยังไม่ได้ตั้งเบอร์พร้อมเพย์</p>';mn.textContent='สแกนด้วยแอปธนาคารใดก็ได้ ยอดถูกกรอกให้อัตโนมัติ'}
+  else{qr.innerHTML=(p.tmQR||PAY.truemoneyQR)?'<img src="'+(p.tmQR||PAY.truemoneyQR)+'">':'<p style="font-size:22px;font-weight:700">'+(PAY.truemoney||'ยังไม่ได้ตั้งเบอร์ TrueMoney')+'</p>';mn.textContent=p.tmQR?'สแกนด้วยแอป TrueMoney (ยอดถูกกรอกให้แล้ว)':'โอนผ่านแอป TrueMoney ยอด '+p.price+' บาท'}};
+ tp.onclick=()=>show('pp');tt.onclick=()=>show('tm');mc.onclick=()=>m.classList.remove('on');
+ tt.style.display=(PAY.truemoney||PAY.truemoneyQR||p.tmQR)?'':'none';
+ const hasPP=!!PAY.promptpay,hasTM=!!(PAY.truemoney||PAY.truemoneyQR||p.tmQR);
+ tp.style.display=hasPP?'':'none';
+ document.querySelector('.tabs').style.display=(hasPP&&hasTM)?'':'none';
+ show(hasPP&&!hasTM?'pp':'tm');m.classList.add('on')}
+// (ตัวเลือกเสริม) Stripe Payment Link ของแต่ละสินค้าตรงนี้ (https://buy.stripe.com/...) =====
+const PRODUCTS=[
+ {id:'neon',cls:'n',title:'Neon Pack',desc:'ธีมนีออนม่วง/เขียว เหมาะกับคำคมและเนื้อเพลง',price:39,tmQR:'tmn-39.png',link:'',demo:'say("สวัสดี")'},
+ {id:'shop',cls:'s',title:'Shop Pack',desc:'ธีมส้มอุ่น สำหรับโปรโมชันและร้านค้า',price:39,tmQR:'tmn-39.png',link:'',demo:'sale.start("วันนี้")'},
+ {id:'cmd',cls:'c',title:'Command Pack',desc:'ธีมระบบคอนโซล สำหรับงานเทคและ CCTV',price:39,tmQR:'tmn-39.png',link:'',demo:'> status: ONLINE'},
+ {id:'full',cls:'n',title:'Full Pack — ครบทุกธีม',desc:'ทั้ง 3 ธีม อัปเดตธีมใหม่ในอนาคต',price:99,was:117,tmQR:'tmn-99.png',link:'',demo:'all.themes()',best:true}
+];
+const g=document.getElementById('grid');
+PRODUCTS.forEach(p=>{
+ const d=document.createElement('div');d.className='card'+(p.best?' best':'');
+ d.innerHTML=`<div class="prev ${p.cls}"><span>${p.demo}</span><i class="cur"></i></div>
+ <b>${p.title}${p.best?' ⭐ คุ้มสุด':''}</b><p>${p.desc}</p>
+ <div class="price">${p.price} บาท ${p.was?'<s>'+p.was+' บาท</s>':''}</div>
+ <a class="btn" href="${p.link||'#'}">ซื้อเลย · ${p.price} บาท</a>`;
+ d.querySelector('a').onclick=e=>{if(!p.link){e.preventDefault();openPay(p)}};
+ g.appendChild(d)});
+</script></body></html>
