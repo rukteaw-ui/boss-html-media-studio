@@ -86,50 +86,53 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.stagebox{order:-1}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#">Typer <i>Studio</i></a>
-<button class="btn ghost sm" id="openLib">📚 คลังของฉัน <span class="badge" id="libCount">0</span></button></div></header>
+<div style="display:flex;gap:8px;align-items:center">
+ <button class="btn ghost sm" id="langBtn" aria-label="Switch language">TH / EN</button>
+ <button class="btn ghost sm" id="openLib">📚 <span id="libBtnLbl">คลังของฉัน</span> <span class="badge" id="libCount">0</span></button>
+</div></div></header>
 
 <main class="wrap">
 <div class="hero">
  <div>
   <div class="eyebrow">AI Skills · Vertical 9:16</div>
-  <h1>สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า</h1>
-  <p class="lead">ใส่ข้อความ คำคม โปรโมชัน หรือเนื้อเพลง ให้ Gemini / Antigravity / Claude Code เรนเดอร์เป็นวิดีโอ 9:16 พร้อมลง TikTok &amp; Reels</p>
-  <div class="cta"><a class="btn or" href="#catalog">ดูสินค้า</a><a class="btn ghost" href="#how">ใช้งานยังไง</a></div>
-  <div class="trust"><span>✓ ฟรี 2 สกิล</span><span>✓ 39 บาท/สกิล ไม่มีลายน้ำ</span><span>✓ เหมาทั้งร้าน 99 บาท</span></div>
+  <h1 id="hTitle">สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า</h1>
+  <p class="lead" id="hLead">ใส่ข้อความ คำคม โปรโมชัน หรือเนื้อเพลง ให้ Gemini / Antigravity / Claude Code เรนเดอร์เป็นวิดีโอ 9:16 พร้อมลง TikTok &amp; Reels</p>
+  <div class="cta"><a class="btn or" href="#catalog" id="ctaBuy">ดูสินค้า</a><a class="btn ghost" href="#how" id="ctaHow">ใช้งานยังไง</a></div>
+  <div class="trust"><span id="tr1">✓ ฟรี 2 สกิล</span><span id="tr2">✓ 39 บาท/สกิล ไม่มีลายน้ำ</span><span id="tr3">✓ เหมาทั้งร้าน 99 บาท</span></div>
  </div>
  <div class="stagebox">
   <div class="phone"><canvas id="stage" width="540" height="960"></canvas></div>
   <div class="tabs" id="tabs"></div>
   <input class="try" id="try" maxlength="40" value="" placeholder="พิมพ์ข้อความลองเองได้ (เว้นว่าง = วนทุกภาษาอัตโนมัติ)" aria-label="ลองพิมพ์ข้อความ">
-  <div class="hint">วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)</div>
+  <div class="hint" id="tryHint">วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)</div>
  </div>
 </div>
 
-<section id="catalog"><h2>เลือกสกิล</h2><p class="sub">ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ</p><div class="grid" id="cards"></div></section>
+<section id="catalog"><h2 id="catH">เลือกสกิล</h2><p class="sub" id="catSub">ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ</p><div class="grid" id="cards"></div></section>
 
-<section id="how"><h2>ใช้งาน 3 ขั้น</h2><p class="sub">ไม่ต้องเขียนโค้ดเอง</p>
+<section id="how"><h2 id="howH">ใช้งาน 3 ขั้น</h2><p class="sub" id="howSub">ไม่ต้องเขียนโค้ดเอง</p>
 <div class="steps">
-<div class="step"><b>01</b><h3>เลือกและรับสกิล</h3><p>ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินโอนผ่าน QR แล้วรับรหัสปลดล็อก</p></div>
-<div class="step"><b>02</b><h3>วาง SKILL.md</h3><p>เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมเนื้อเพลงและไฟล์เสียงของคุณ</p></div>
-<div class="step"><b>03</b><h3>ได้วิดีโอ MP4</h3><p>AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels</p></div></div></section>
+<div class="step"><b>01</b><h3 id="st1H">เลือกและรับสกิล</h3><p id="st1P">ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe หรือ QR แล้วปลดล็อก</p></div>
+<div class="step"><b>02</b><h3 id="st2H">วาง SKILL.md</h3><p id="st2P">เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ</p></div>
+<div class="step"><b>03</b><h3 id="st3H">ได้วิดีโอ MP4</h3><p id="st3P">AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels</p></div></div></section>
 </main>
-<footer><div class="wrap">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัล ส่งมอบหลังตรวจสอบการชำระเงิน · ติดต่อ LINE: <b id="ftLine"></b></div></footer>
+<footer><div class="wrap" id="ftTxt">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัล · ติดต่อ LINE: <b id="ftLine"></b></div></footer>
 
 <div class="modal" id="payModal"><div class="box">
  <button class="x" id="payClose" aria-label="ปิด">×</button>
  <h3 id="pTitle"></h3><div class="amt" id="pAmt"></div>
  <div class="qrwrap"><img id="pQR" alt="QR Code TrueMoney"></div>
- <div class="recv">ผู้รับ: <b id="pName"></b> · บัญชี <b id="pAcc"></b><br>สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว</div>
+ <div class="recv"><span id="recvLbl">ผู้รับ:</span> <b id="pName"></b> · <span id="accLbl">บัญชี</span> <b id="pAcc"></b><br><span id="scanLbl">สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว</span></div>
  <a class="btn ghost" id="pStripe" target="_blank" rel="noopener" style="display:none;width:100%;justify-content:center;margin:10px 0 4px">💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe</a>
- <ol class="how"><li>โอนตามยอด <b id="pAmt2"></b> บาท (หรือจ่ายผ่าน Stripe ด้านบน)</li><li>ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li>รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
+ <ol class="how"><li id="how1">โอนตามยอด <b id="pAmt2"></b> บาท (หรือจ่ายผ่าน Stripe ด้านบน)</li><li id="how2">ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li id="how3">รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
  <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
  <div class="msg" id="codeMsg"></div>
 </div></div>
 
 <aside class="drawer" id="drawer"><button class="x" id="libClose" aria-label="ปิด">×</button>
- <h3 style="margin:0 0 4px">📚 คลังของฉัน</h3><div class="hint">สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้</div>
+ <h3 style="margin:0 0 4px" id="libH">📚 คลังของฉัน</h3><div class="hint" id="libSub">สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้</div>
  <div id="libList"></div>
- <div class="hint" style="margin-top:14px">ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่</div>
+ <div class="hint" id="libFoot" style="margin-top:14px">ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่</div>
 </aside>
 <div class="toast" id="toast"></div>
 
@@ -226,22 +229,90 @@ const owned=()=>store.get();
 function isOwned(id){const o=owned();return o.includes(id)||(id==='bundle'&&PAID.every(x=>o.includes(x)))}
 let loopTick=0;
 setInterval(()=>{loopTick++;document.querySelectorAll('.thumb[data-pid]').forEach(el=>{const arr=CARD_LOOP[el.dataset.pid];if(arr)el.textContent=arr[loopTick%arr.length]})},2200);
+const I18N={
+ th:{
+  libBtn:'คลังของฉัน',hTitle:'สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า',
+  hLead:'ใส่ข้อความ คำคม โปรโมชัน หรือเนื้อเพลง ให้ Gemini / Antigravity / Claude Code เรนเดอร์เป็นวิดีโอ 9:16 พร้อมลง TikTok & Reels',
+  ctaBuy:'ดูสินค้า',ctaHow:'ใช้งานยังไง',tr1:'✓ ฟรี 2 สกิล',tr2:'✓ 39 บาท/สกิล ไม่มีลายน้ำ',tr3:'✓ เหมาทั้งร้าน 99 บาท',
+  tryPh:'พิมพ์ข้อความลองเองได้ (เว้นว่าง = วนทุกภาษาอัตโนมัติ)',tryHint:'วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)',
+  catH:'เลือกสกิล',catSub:'ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ',
+  howH:'ใช้งาน 3 ขั้น',howSub:'ไม่ต้องเขียนโค้ดเอง',
+  st1H:'เลือกและรับสกิล',st1P:'ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe หรือ QR แล้วปลดล็อก',
+  st2H:'วาง SKILL.md',st2P:'เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ',
+  st3H:'ได้วิดีโอ MP4',st3P:'AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels',
+  recvLbl:'ผู้รับ:',accLbl:'บัญชี',scanLbl:'สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว',
+  stripeBtn:'💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe',codePh:'รหัสปลดล็อก เช่น XXXX-XXXX-XXXX',codeGo:'ปลดล็อก',
+  libH:'📚 คลังของฉัน',libSub:'สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้',libFoot:'ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่',
+  libEmpty:'ยังไม่มีสกิลในคลัง กด "รับฟรี" ที่ Starter หรือปลดล็อกสกิลที่ซื้อ',
+  free:'ฟรี',best:'คุ้มสุด',thb:'บาท',owned:'อยู่ในคลังแล้ว · เปิดดู',getFree:'รับฟรี',buy:'ซื้อ',pv:'▶ ดูตัวอย่าง',unlocked:'ปลดล็อกแล้ว',
+  copy:'คัดลอก SKILL.md',guide:'อ่านคู่มือ',dl:'ดาวน์โหลด',
+  desc:{
+   'typewriter-starter':'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',
+   'lyric-lite':'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',
+   'neon-code':'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',
+   'night-terminal':'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',
+   'shop-promo':'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',
+   'bundle':'ปลดล็อกสกิลเสียเงินทั้ง 3 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง'
+  }
+ },
+ en:{
+  libBtn:'My Library',hTitle:'AI Vertical 9:16 Typer Skills<br>Lyrics · Quotes · Shop Promos',
+  hLead:'Drop your lyrics, quotes, or promo text into Gemini / Antigravity / Claude Code and render ready-to-post 9:16 videos for TikTok & Reels.',
+  ctaBuy:'Browse Skills',ctaHow:'How it works',tr1:'✓ 2 Free Skills',tr2:'✓ 39 THB / Skill · No Watermark',tr3:'✓ Full Bundle 99 THB',
+  tryPh:'Type custom text (leave empty = auto-loop all languages)',tryHint:'Auto-loop: Korean · Thai · Japanese · English (or type your own)',
+  catH:'Choose Your Skill',catSub:'Try 2 free skills first — paid skills remove the watermark',
+  howH:'3 Simple Steps',howSub:'No coding required',
+  st1H:'Pick & Unlock',st1P:'Download free skills instantly, or pay via Stripe / QR to unlock pro skills.',
+  st2H:'Paste SKILL.md',st2P:'Open My Library, copy SKILL.md, and paste into your AI app with your text or audio.',
+  st3H:'Export MP4',st3P:'Your AI renders a crisp 9:16 MP4 ready for TikTok and Reels.',
+  recvLbl:'Receiver:',accLbl:'Account',scanLbl:'Scan with TrueMoney or any Thai banking app (amount pre-filled)',
+  stripeBtn:'💳 Pay by Card / PromptPay via Stripe',codePh:'Unlock code e.g. XXXX-XXXX-XXXX',codeGo:'Unlock',
+  libH:'📚 My Library',libSub:'Unlocked skills are saved in this browser',libFoot:'Clearing browser data resets your library — re-enter your code anytime to restore.',
+  libEmpty:'No skills yet. Claim a free starter skill or unlock a paid pack.',
+  free:'Free',best:'Best Value',thb:'THB',owned:'In Library · Open',getFree:'Get Free',buy:'Buy',pv:'▶ Preview',unlocked:'Unlocked',
+  copy:'Copy SKILL.md',guide:'Read Guide',dl:'Download',
+  desc:{
+   'typewriter-starter':'Clean dark stage with char-by-char typing and blinking cursor (watermarked)',
+   'lyric-lite':'Minimal warm cream line-by-line reveal (watermarked)',
+   'neon-code':'Blurred code background with purple/green neon glow — no watermark',
+   'night-terminal':'Green/cyan terminal with scanlines for tech, status, and moody clips',
+   'shop-promo':'Promo & ad typing skill with price badge and brand callout',
+   'bundle':'Unlock all 3 paid skills + future updates announced by the store'
+  }
+ }
+};
+let lang=localStorage.getItem('ts_lang')||'th';
+function applyLang(){
+ const T=I18N[lang];
+ $('libBtnLbl').textContent=T.libBtn;$('hTitle').innerHTML=T.hTitle;$('hLead').textContent=T.hLead;
+ $('ctaBuy').textContent=T.ctaBuy;$('ctaHow').textContent=T.ctaHow;$('tr1').textContent=T.tr1;$('tr2').textContent=T.tr2;$('tr3').textContent=T.tr3;
+ $('try').placeholder=T.tryPh;$('tryHint').textContent=T.tryHint;$('catH').textContent=T.catH;$('catSub').textContent=T.catSub;
+ $('howH').textContent=T.howH;$('howSub').textContent=T.howSub;$('st1H').textContent=T.st1H;$('st1P').textContent=T.st1P;
+ $('st2H').textContent=T.st2H;$('st2P').textContent=T.st2P;$('st3H').textContent=T.st3H;$('st3P').textContent=T.st3P;
+ $('recvLbl').textContent=T.recvLbl;$('accLbl').textContent=T.accLbl;$('scanLbl').textContent=T.scanLbl;
+ $('pStripe').textContent=T.stripeBtn;$('codeIn').placeholder=T.codePh;$('codeGo').textContent=T.codeGo;
+ $('libH').textContent=T.libH;$('libSub').textContent=T.libSub;$('libFoot').textContent=T.libFoot;
+ $('langBtn').textContent=lang==='th'?'EN / ไทย':'ไทย / EN';
+ sync();
+}
+$('langBtn').onclick=()=>{lang=lang==='th'?'en':'th';localStorage.setItem('ts_lang',lang);applyLang()};
+
 function renderCards(){
- const c=$('cards');c.innerHTML='';
+ const c=$('cards');c.innerHTML='';const T=I18N[lang];
  PRODUCTS.forEach(p=>{
   const d=document.createElement('div');d.className='card'+(p.tier==='bundle'?' bundle':'');
-  const tag=p.tier==='free'?'<span class="tag free">ฟรี</span>':p.tier==='bundle'?'<span class="tag best">คุ้มสุด</span>':'<span class="tag">39 บาท</span>';
+  const tag=p.tier==='free'?'<span class="tag free">'+T.free+'</span>':p.tier==='bundle'?'<span class="tag best">'+T.best+'</span>':'<span class="tag">39 '+T.thb+'</span>';
   const has=isOwned(p.id);
   const arr=CARD_LOOP[p.id];const initDemo=arr?arr[loopTick%arr.length]:p.demo;
-  d.innerHTML='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
-   '<div class="price">'+(p.price?p.price+' บาท':'0 บาท')+(p.was?' <s>'+p.was+' บาท</s>':'')+'</div>';
+  d.innerHTML='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+
+   '<div class="price">'+(p.price?p.price+' '+T.thb:'0 '+T.thb)+(p.was?' <s>'+p.was+' '+T.thb+'</s>':'')+'</div>';
   const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
-  b.textContent=has?'อยู่ในคลังแล้ว · เปิดดู':(p.tier==='free'?'รับฟรี':'ซื้อ '+p.price+' บาท');
-  b.onclick=()=>{if(has)openLib();else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast('เพิ่ม '+p.name+' เข้าคลังแล้ว');openLib()}else openPay(p)};
+  b.textContent=has?T.owned:(p.tier==='free'?T.getFree:T.buy+' '+p.price+' '+T.thb);
+  b.onclick=()=>{if(has)openLib();else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast(p.name+' ✓');openLib()}else openPay(p)};
   acts.appendChild(b);
   if(p.id!=='bundle'){
-   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='▶ ดูตัวอย่าง';
+   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent=T.pv;
    pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
    acts.appendChild(pv);
   }
@@ -281,20 +352,20 @@ async function getMd(id,f){
  const url=tok?'/api/skill/'+id+'/'+f+'?token='+encodeURIComponent(tok):'skills_pack/'+id+'/'+f;
  const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
 function renderLib(){
- const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&o.includes(p.id));
- if(!items.length){L.innerHTML='<p class="hint" style="margin-top:18px">ยังไม่มีสกิลในคลัง กด "รับฟรี" ที่ Starter หรือปลดล็อกสกิลที่ซื้อ</p>';return}
+ const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&o.includes(p.id));const T=I18N[lang];
+ if(!items.length){L.innerHTML='<p class="hint" style="margin-top:18px">'+T.libEmpty+'</p>';return}
  const tok=localStorage.getItem('ts_token')||'';
  items.forEach(p=>{
-  const d=document.createElement('div');d.className='lib';d.innerHTML='<h4>'+p.name+' <span class="tag '+(p.tier==='free'?'free':'')+'">'+(p.tier==='free'?'ฟรี':'ปลดล็อกแล้ว')+'</span></h4><div class="row"></div>';
+  const d=document.createElement('div');d.className='lib';d.innerHTML='<h4>'+p.name+' <span class="tag '+(p.tier==='free'?'free':'')+'">'+(p.tier==='free'?T.free:T.unlocked)+'</span></h4><div class="row"></div>';
   const row=d.querySelector('.row');let pre=null;
   const mk=(t,fn,cls)=>{const b=document.createElement('button');b.className='btn sm '+(cls||'');b.textContent=t;b.onclick=fn;row.appendChild(b)};
-  mk('คัดลอก SKILL.md',async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast('คัดลอก SKILL.md แล้ว วางลงแอป AI ได้เลย')}catch(e){toast('คัดลอกไม่ได้ ลองใช้ปุ่มดาวน์โหลดแทน')}},'or');
-  mk('อ่านคู่มือ',async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('โหลดคู่มือไม่ได้ (ต้องเปิดผ่านเว็บเซิร์ฟเวอร์)')}},'ghost');
-  const a=document.createElement('a');a.className='btn sm ghost';a.textContent='ดาวน์โหลด';
+  mk(T.copy,async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast(T.copy+' ✓')}catch(e){toast('Error — try Download')}},'or');
+  mk(T.guide,async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('Load error')}},'ghost');
+  const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl;
   a.href=tok?'/api/skill/'+p.id+'/SKILL.md?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/SKILL.md';
   a.download=p.id+'-SKILL.md';row.appendChild(a);
   L.appendChild(d)})}
-$('ftLine').textContent=SHOP.line;sync();
+$('ftLine').textContent=SHOP.line;applyLang();
 const qp=new URLSearchParams(location.search);
 const sid=qp.get('session_id');
 if(sid){
