@@ -118,7 +118,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 
 <section id="how"><h2 id="howH">ใช้งาน 3 ขั้น</h2><p class="sub" id="howSub">ไม่ต้องเขียนโค้ดเอง</p>
 <div class="steps">
-<div class="step"><b>01</b><h3 id="st1H">เลือกและรับสกิล</h3><p id="st1P">ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe หรือ QR แล้วปลดล็อก</p></div>
+<div class="step"><b>01</b><h3 id="st1H">เลือกและรับสกิล</h3><p id="st1P">ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe (PromptPay / บัตร) แล้วปลดล็อกอัตโนมัติทันที</p></div>
 <div class="step"><b>02</b><h3 id="st2H">วาง SKILL.md</h3><p id="st2P">เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ</p></div>
 <div class="step"><b>03</b><h3 id="st3H">ได้วิดีโอ MP4</h3><p id="st3P">AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels</p></div></div></section>
 </main>
@@ -169,8 +169,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script src="codes.js"></script>
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
-const SHOP={line:'',recvName:'Typer Studio (TrueMoney)',
-  qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
+const SHOP={line:''};
 const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops'];
 const PRODUCTS=[
  {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
@@ -273,10 +272,9 @@ const I18N={
   tryPh:'พิมพ์ข้อความลองเองได้ (เว้นว่าง = วนทุกภาษาอัตโนมัติ)',tryHint:'วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)',
   catH:'เลือกสกิล',catSub:'ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ',
   howH:'ใช้งาน 3 ขั้น',howSub:'ไม่ต้องเขียนโค้ดเอง',
-  st1H:'เลือกและรับสกิล',st1P:'ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe หรือ QR แล้วปลดล็อก',
+  st1H:'เลือกและรับสกิล',st1P:'ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe (PromptPay / บัตร) แล้วปลดล็อกอัตโนมัติทันที',
   st2H:'วาง SKILL.md',st2P:'เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ',
   st3H:'ได้วิดีโอ MP4',st3P:'AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels',
-  recvLbl:'ผู้รับ:',accLbl:'บัญชี',scanLbl:'สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว',
   stripeBtn:'💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe',codePh:'รหัสปลดล็อก เช่น XXXX-XXXX-XXXX',codeGo:'ปลดล็อก',
   libH:'📚 คลังของฉัน',libSub:'สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้',libFoot:'ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่',
   libEmpty:'ยังไม่มีสกิลในคลัง กด "รับฟรี" ที่ Starter หรือปลดล็อกสกิลที่ซื้อ',
@@ -302,10 +300,9 @@ const I18N={
   tryPh:'Type custom text (leave empty = auto-loop all languages)',tryHint:'Auto-loop: Korean · Thai · Japanese · English (or type your own)',
   catH:'Choose Your Skill',catSub:'Try 2 free skills first — paid skills remove the watermark',
   howH:'3 Simple Steps',howSub:'No coding required',
-  st1H:'Pick & Unlock',st1P:'Download free skills instantly, or pay via Stripe / QR to unlock pro skills.',
+  st1H:'Pick & Unlock',st1P:'Download free skills instantly, or pay via Stripe (PromptPay / Card) to unlock instantly.',
   st2H:'Paste SKILL.md',st2P:'Open My Library, copy SKILL.md, and paste into your AI app with your text or audio.',
   st3H:'Export MP4',st3P:'Your AI renders a crisp 9:16 MP4 ready for TikTok and Reels.',
-  recvLbl:'Receiver:',accLbl:'Account',scanLbl:'Scan with TrueMoney or any Thai banking app (amount pre-filled)',
   stripeBtn:'💳 Pay by Card / PromptPay via Stripe',codePh:'Unlock code e.g. XXXX-XXXX-XXXX',codeGo:'Unlock',
   libH:'📚 My Library',libSub:'Unlocked skills are saved in this browser',libFoot:'Clearing browser data resets your library — re-enter your code anytime to restore.',
   libEmpty:'No skills yet. Claim a free starter skill or unlock a paid pack.',
