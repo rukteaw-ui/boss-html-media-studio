@@ -128,7 +128,11 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
  <button class="x" id="payClose" aria-label="ปิด">×</button>
  <h3 id="pTitle"></h3><div class="amt" id="pAmt"></div>
  <div class="qrwrap"><img id="pQR" alt="QR Code TrueMoney"></div>
- <div class="recv"><span id="recvLbl">ผู้รับ:</span> <b id="pName"></b> · <span id="accLbl">บัญชี</span> <b id="pAcc"></b><br><span id="scanLbl">สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว</span></div>
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
+  <a class="btn ghost sm" id="pSaveQR" download="TrueMoney-QR.png">💾 บันทึกรูป QR</a>
+  <button class="btn ghost sm" id="pCopyLine" type="button">📋 คัดลอก LINE: <span id="pLineBtn"></span></button>
+ </div>
+ <div class="recv"><span id="recvLbl">บัญชีร้าน:</span> <b id="pName"></b><br><span id="scanLbl">บันทึกรูปแล้วเปิดแอป TrueMoney / ธนาคารเพื่อสแกนได้ทันที ยอดถูกกรอกให้แล้ว</span></div>
  <a class="btn ghost" id="pStripe" target="_blank" rel="noopener" style="display:none;width:100%;justify-content:center;margin:10px 0 4px">💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe</a>
  <ol class="how"><li id="how1">โอนตามยอด <b id="pAmt2"></b> บาท (หรือจ่ายผ่าน Stripe ด้านบน)</li><li id="how2">ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li id="how3">รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
  <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
@@ -166,7 +170,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script src="codes.js"></script>
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
-const SHOP={line:'wiphas',recvName:'วิภาส อ่อนน้อม',recvAcc:'06*-***-5055',
+const SHOP={line:'wiphas',recvName:'Typer Studio (TrueMoney)',
   qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
 const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops'];
 const PRODUCTS=[
@@ -351,7 +355,7 @@ function applyLang(){
  $('try').placeholder=T.tryPh;$('tryHint').textContent=T.tryHint;$('catH').textContent=T.catH;$('catSub').textContent=T.catSub;
  $('howH').textContent=T.howH;$('howSub').textContent=T.howSub;$('st1H').textContent=T.st1H;$('st1P').textContent=T.st1P;
  $('st2H').textContent=T.st2H;$('st2P').textContent=T.st2P;$('st3H').textContent=T.st3H;$('st3P').textContent=T.st3P;
- $('recvLbl').textContent=T.recvLbl;$('accLbl').textContent=T.accLbl;$('scanLbl').textContent=T.scanLbl;
+ $('recvLbl').textContent=T.recvLbl;$('scanLbl').textContent=T.scanLbl;
  $('pStripe').textContent=T.stripeBtn;$('codeIn').placeholder=T.codePh;$('codeGo').textContent=T.codeGo;
  $('libH').textContent=T.libH;$('libSub').textContent=T.libSub;$('libFoot').textContent=T.libFoot;
  $('langBtn').textContent=lang==='th'?'EN / ไทย':'ไทย / EN';
@@ -492,7 +496,9 @@ function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').leng
 /* ---------- PAYMENT ---------- */
 let payP=null;
 function openPay(p){payP=p;$('pTitle').textContent=p.name;$('pAmt').textContent='฿ '+p.price+'.00';$('pAmt2').textContent=p.price;
- $('pQR').src=SHOP.qr[p.price];$('pName').textContent=SHOP.recvName;$('pAcc').textContent=SHOP.recvAcc;$('pLine').textContent=SHOP.line;
+ $('pQR').src=SHOP.qr[p.price];$('pSaveQR').href=SHOP.qr[p.price];$('pSaveQR').download='TrueMoney-QR-'+p.price+'.png';
+ $('pName').textContent=SHOP.recvName;$('pLine').textContent=SHOP.line;$('pLineBtn').textContent=SHOP.line;
+ $('pCopyLine').onclick=async()=>{try{await navigator.clipboard.writeText(SHOP.line);toast(lang==='th'?'คัดลอก LINE ID: '+SHOP.line+' แล้ว ✓':'Copied LINE ID: '+SHOP.line+' ✓')}catch(e){}};
  const sp=$('pStripe');if(p.stripe){sp.href=p.stripe;sp.style.display='inline-flex'}else{sp.style.display='none'}
  $('codeIn').value='';$('codeMsg').textContent='';$('codeMsg').className='msg';$('payModal').classList.add('on')}
 $('payClose').onclick=()=>$('payModal').classList.remove('on');
