@@ -187,7 +187,8 @@ function frame(now){
  if(st.wm){g.shadowBlur=0;g.globalAlpha=.55;g.textAlign='center';g.fillStyle=st.fg;g.font='bold 20px "Noto Sans Thai",sans-serif';g.fillText('ทำด้วย Typer Studio',W/2,900);g.globalAlpha=1}
  requestAnimationFrame(frame)}
 const tabs=$('tabs');
-PRODUCTS.filter(p=>p.id!=='bundle').forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.textContent=p.name;b.onclick=()=>{cur=p.id;[...tabs.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};tabs.appendChild(b)});
+function selectTab(id){cur=id;[...tabs.children].forEach(c=>c.classList.toggle('on',c.dataset.id===id))}
+PRODUCTS.filter(p=>p.id!=='bundle').forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>selectTab(p.id);tabs.appendChild(b)});
 requestAnimationFrame(frame);
 
 /* ---------- CATALOG ---------- */
@@ -201,10 +202,17 @@ function renderCards(){
   const has=isOwned(p.id);
   d.innerHTML='<div class="thumb" style="'+p.th+'">'+p.demo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
    '<div class="price">'+(p.price?p.price+' บาท':'0 บาท')+(p.was?' <s>'+p.was+' บาท</s>':'')+'</div>';
-  const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');
+  const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
   b.textContent=has?'อยู่ในคลังแล้ว · เปิดดู':(p.tier==='free'?'รับฟรี':'ซื้อ '+p.price+' บาท');
   b.onclick=()=>{if(has)openLib();else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast('เพิ่ม '+p.name+' เข้าคลังแล้ว');openLib()}else openPay(p)};
-  d.appendChild(b);c.appendChild(d)})}
+  acts.appendChild(b);
+  if(p.id!=='bundle'){
+   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='▶ ดูตัวอย่าง';
+   pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
+   acts.appendChild(pv);
+  }
+  d.appendChild(acts);c.appendChild(d)})}
 function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').length;renderCards();renderLib()}
 
 /* ---------- PAYMENT ---------- */
@@ -219,10 +227,15 @@ async function sha(s){const b=new TextEncoder().encode(s);const h=await crypto.s
 $('codeGo').onclick=async()=>{
  const m=$('codeMsg');const code=$('codeIn').value.trim().toUpperCase().replace(/\s+/g,'');
  if(!code){m.textContent='กรุณากรอกรหัส';m.className='msg err';return}
- if(!(crypto&&crypto.subtle)){m.textContent='เบราว์เซอร์นี้ตรวจรหัสไม่ได้ กรุณาเปิดผ่าน https';m.className='msg err';return}
- const pid=(window.CODE_HASHES||{})[await sha(code)];
+ let pid=null,tok='';
+ try{
+  const r=await fetch('/api/unlock-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+  if(r.ok){const d=await r.json();pid=d.pid;tok=d.token||''}
+ }catch(e){}
+ if(!pid&&crypto&&crypto.subtle){pid=(window.CODE_HASHES||{})[await sha(code)]}
  if(!pid){m.textContent='รหัสไม่ถูกต้อง ตรวจตัวอักษรอีกครั้ง หรือทัก LINE: '+SHOP.line;m.className='msg err';return}
  if(payP&&pid!=='bundle'&&pid!==payP.id){m.textContent='รหัสนี้ใช้กับสินค้าอื่น ('+pid+') ไม่ใช่ '+payP.name;m.className='msg err';return}
+ if(tok)localStorage.setItem('ts_token',tok);
  store.set([...owned(),...(pid==='bundle'?PAID.concat('bundle'):[pid])]);
  m.textContent='ปลดล็อกสำเร็จ ✓';m.className='msg ok';sync();setTimeout(()=>{$('payModal').classList.remove('on');openLib()},700)};
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('codeGo').click()};

@@ -127,6 +127,24 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { received: true });
   }
 
+  // 1b. Unlock via issued code (TrueMoney manual flow)
+  if (req.method === 'POST' && url.pathname === '/api/unlock-code') {
+    const raw = await readBody(req);
+    let code = ''; try { code = (JSON.parse(raw).code || '').trim().toUpperCase().replace(/\s+/g, ''); } catch {}
+    if (!code) return sendJson(res, 400, { error: 'missing code' });
+    const h = crypto.createHash('sha256').update(code).digest('hex');
+    let hashes = {};
+    try {
+      const csrc = fs.readFileSync(path.join(ROOT, 'codes.js'), 'utf8');
+      const m = csrc.match(/=\s*(\{[\s\S]*\});/);
+      if (m) hashes = JSON.parse(m[1]);
+    } catch {}
+    const pid = hashes[h];
+    if (!pid) return sendJson(res, 403, { error: 'invalid code' });
+    const unlocked = pid === 'bundle' ? [...PAID, 'bundle'] : [pid];
+    return sendJson(res, 200, { ok: true, pid, unlocked, token: signToken(unlocked) });
+  }
+
   // 2. Verify Checkout Session on Redirect
   if (req.method === 'GET' && url.pathname === '/api/verify') {
     const sid = url.searchParams.get('session_id') || '';
