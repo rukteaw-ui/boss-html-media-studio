@@ -101,7 +101,8 @@ pre.doc{white-space:pre-wrap;background:#FAF8F5;border:1px solid var(--line);bor
  <h3 id="pTitle"></h3><div class="amt" id="pAmt"></div>
  <div class="qrwrap"><img id="pQR" alt="QR Code TrueMoney"></div>
  <div class="recv">ผู้รับ: <b id="pName"></b> · บัญชี <b id="pAcc"></b><br>สแกนด้วยแอป TrueMoney หรือแอปธนาคารที่รองรับ ยอดถูกกรอกให้แล้ว</div>
- <ol class="how"><li>โอนตามยอด <b id="pAmt2"></b> บาท</li><li>ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li>รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
+ <a class="btn ghost" id="pStripe" target="_blank" rel="noopener" style="display:none;width:100%;justify-content:center;margin:10px 0 4px">💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe</a>
+ <ol class="how"><li>โอนตามยอด <b id="pAmt2"></b> บาท (หรือจ่ายผ่าน Stripe ด้านบน)</li><li>ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li>รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
  <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
  <div class="msg" id="codeMsg"></div>
 </div></div>
@@ -122,11 +123,11 @@ const PAID=['neon-code','warm-cassette','night-terminal','shop-promo'];
 const PRODUCTS=[
  {id:'typewriter-starter',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("hello")|'},
  {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'ท่อนฮุคของคุณ'},
- {id:'neon-code',name:'Neon Code',tier:'paid',price:39,desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "..."'},
- {id:'warm-cassette',name:'Warm Cassette',tier:'paid',price:39,desc:'โทนเทปคาสเซ็ตครีม-ส้ม ตัวพิมพ์ดีดมีเกรน',th:'background:#F6EFE4;color:#2A1D14',demo:'♪ side A'},
- {id:'night-terminal',name:'Night Terminal',tier:'paid',price:39,desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ',th:'background:#020A08;color:#22D3EE',demo:'> status: online'},
- {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale.start()'},
- {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:156,desc:'ปลดล็อกสกิลเสียเงินทั้ง 4 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all.skills()'}
+ {id:'neon-code',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "..."'},
+ {id:'warm-cassette',name:'Warm Cassette',tier:'paid',price:39,stripe:'',desc:'โทนเทปคาสเซ็ตครีม-ส้ม ตัวพิมพ์ดีดมีเกรน',th:'background:#F6EFE4;color:#2A1D14',demo:'♪ side A'},
+ {id:'night-terminal',name:'Night Terminal',tier:'paid',price:39,stripe:'',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ',th:'background:#020A08;color:#22D3EE',demo:'> status: online'},
+ {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale.start()'},
+ {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:156,stripe:'',desc:'ปลดล็อกสกิลเสียเงินทั้ง 4 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all.skills()'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -211,6 +212,7 @@ function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').leng
 let payP=null;
 function openPay(p){payP=p;$('pTitle').textContent=p.name;$('pAmt').textContent='฿ '+p.price+'.00';$('pAmt2').textContent=p.price;
  $('pQR').src=SHOP.qr[p.price];$('pName').textContent=SHOP.recvName;$('pAcc').textContent=SHOP.recvAcc;$('pLine').textContent=SHOP.line;
+ const sp=$('pStripe');if(p.stripe){sp.href=p.stripe;sp.style.display='inline-flex'}else{sp.style.display='none'}
  $('codeIn').value='';$('codeMsg').textContent='';$('codeMsg').className='msg';$('payModal').classList.add('on')}
 $('payClose').onclick=()=>$('payModal').classList.remove('on');
 $('payModal').onclick=e=>{if(e.target.id==='payModal')$('payModal').classList.remove('on')};
