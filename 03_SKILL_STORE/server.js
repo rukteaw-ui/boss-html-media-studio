@@ -175,7 +175,12 @@ const server = http.createServer(async (req, res) => {
     }
     const fp = path.join(ROOT, 'skills_pack', id, file);
     if (!fs.existsSync(fp)) return sendJson(res, 404, { error: 'not found' });
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+    const niceName = file === 'SKILL.md' ? 'TyperStudio-' + id.replace(/(^|-)([a-z])/g, (_, a, b) => a + b.toUpperCase()) + '.md'
+      : file === 'README_GUIDE.md' ? 'TyperStudio-' + id + '-Guide.md'
+      : 'TyperStudio-' + file;
+    const hdrs = { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' };
+    if (url.searchParams.get('dl') === '1') hdrs['Content-Disposition'] = 'attachment; filename="' + niceName + '"';
+    res.writeHead(200, hdrs);
     return fs.createReadStream(fp).pipe(res);
   }
 

@@ -400,20 +400,21 @@ function renderLib(){
   const mk=(t,fn,cls)=>{const b=document.createElement('button');b.className='btn sm '+(cls||'');b.textContent=t;b.onclick=fn;row.appendChild(b)};
   mk(T.copy,async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast(T.copy+' ✓')}catch(e){toast('Error — try Download')}},'or');
   mk(T.guide,async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('Load error')}},'ghost');
+  const nice=p.id.replace(/(^|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
   const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl;
-  a.href=tok?'/api/skill/'+p.id+'/SKILL.md?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/SKILL.md';
-  a.download=p.id+'-SKILL.md';row.appendChild(a);
+  a.href=tok?'/api/skill/'+p.id+'/SKILL.md?dl=1&token='+encodeURIComponent(tok):(p.tier==='free'?'/api/skill/'+p.id+'/SKILL.md?dl=1':'skills_pack/'+p.id+'/SKILL.md');
+  a.download='TyperStudio-'+nice+'.md';row.appendChild(a);
   if(p.id==='sfx-capcut-pack'){
    ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
-    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w;
-    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
-    aw.download=w;row.appendChild(aw);
+    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w.replace('.wav','').replace(/_/g,' ');
+    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+    aw.download='TyperStudio-'+w;row.appendChild(aw);
    });
   }else if(p.id==='lofi-loops'){
    ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
-    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🖼 '+w;
-    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
-    aw.download=w;row.appendChild(aw);
+    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🖼 '+w.replace('.png','').replace(/_/g,' ');
+    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+    aw.download='TyperStudio-'+w;row.appendChild(aw);
    });
   }
   L.appendChild(d)})}
