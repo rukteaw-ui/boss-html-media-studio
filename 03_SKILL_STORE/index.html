@@ -122,7 +122,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <div class="step"><b>02</b><h3 id="st2H">วาง SKILL.md</h3><p id="st2P">เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ</p></div>
 <div class="step"><b>03</b><h3 id="st3H">ได้วิดีโอ MP4</h3><p id="st3P">AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels</p></div></div></section>
 </main>
-<footer><div class="wrap" id="ftTxt">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัล · ติดต่อ LINE: <b id="ftLine"></b></div></footer>
+<footer><div class="wrap" id="ftTxt">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัลพร้อมใช้งานทันที <span id="ftLineWrap" style="display:none">· ติดต่อ LINE: <b id="ftLine"></b></span></div></footer>
 
 <div class="modal" id="payModal"><div class="box">
  <button class="x" id="payClose" aria-label="ปิด">×</button>
@@ -130,11 +130,11 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
  <div class="qrwrap"><img id="pQR" alt="QR Code TrueMoney"></div>
  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
   <a class="btn ghost sm" id="pSaveQR" download="TrueMoney-QR.png">💾 บันทึกรูป QR</a>
-  <button class="btn ghost sm" id="pCopyLine" type="button">📋 คัดลอก LINE: <span id="pLineBtn"></span></button>
+  <button class="btn ghost sm" id="pCopyLine" type="button" style="display:none">📋 คัดลอก LINE: <span id="pLineBtn"></span></button>
  </div>
  <div class="recv"><span id="recvLbl">บัญชีร้าน:</span> <b id="pName"></b><br><span id="scanLbl">บันทึกรูปแล้วเปิดแอป TrueMoney / ธนาคารเพื่อสแกนได้ทันที ยอดถูกกรอกให้แล้ว</span></div>
  <a class="btn ghost" id="pStripe" target="_blank" rel="noopener" style="display:none;width:100%;justify-content:center;margin:10px 0 4px">💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe</a>
- <ol class="how"><li id="how1">โอนตามยอด <b id="pAmt2"></b> บาท (หรือจ่ายผ่าน Stripe ด้านบน)</li><li id="how2">ส่ง <b>สลิป</b> พร้อมชื่อสินค้าทาง LINE: <b id="pLine"></b></li><li id="how3">รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
+ <ol class="how"><li id="how1">แนะนำ: กดจ่ายผ่าน <b>Stripe</b> ด้านบน เพื่อปลดล็อกอัตโนมัติทันที</li><li id="how2">หรือสแกน QR ยอด <b id="pAmt2"></b> บาท <span id="pLineWrap" style="display:none">แล้วส่งสลิปทาง LINE: <b id="pLine"></b></span></li><li id="how3">รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
  <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
  <div class="msg" id="codeMsg"></div>
 </div></div>
@@ -170,7 +170,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script src="codes.js"></script>
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
-const SHOP={line:'wiphas',recvName:'Typer Studio (TrueMoney)',
+const SHOP={line:'',recvName:'Typer Studio (TrueMoney)',
   qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
 const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops'];
 const PRODUCTS=[
@@ -497,8 +497,9 @@ function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').leng
 let payP=null;
 function openPay(p){payP=p;$('pTitle').textContent=p.name;$('pAmt').textContent='฿ '+p.price+'.00';$('pAmt2').textContent=p.price;
  $('pQR').src=SHOP.qr[p.price];$('pSaveQR').href=SHOP.qr[p.price];$('pSaveQR').download='TrueMoney-QR-'+p.price+'.png';
- $('pName').textContent=SHOP.recvName;$('pLine').textContent=SHOP.line;$('pLineBtn').textContent=SHOP.line;
- $('pCopyLine').onclick=async()=>{try{await navigator.clipboard.writeText(SHOP.line);toast(lang==='th'?'คัดลอก LINE ID: '+SHOP.line+' แล้ว ✓':'Copied LINE ID: '+SHOP.line+' ✓')}catch(e){}};
+ $('pName').textContent=SHOP.recvName;
+ if(SHOP.line){$('pLine').textContent=SHOP.line;$('pLineBtn').textContent=SHOP.line;$('pCopyLine').style.display='inline-flex';$('pLineWrap').style.display='inline';$('pCopyLine').onclick=async()=>{try{await navigator.clipboard.writeText(SHOP.line);toast(lang==='th'?'คัดลอก LINE ID: '+SHOP.line+' แล้ว ✓':'Copied LINE ID: '+SHOP.line+' ✓')}catch(e){}}}
+ else{$('pCopyLine').style.display='none';$('pLineWrap').style.display='none'}
  const sp=$('pStripe');if(p.stripe){sp.href=p.stripe;sp.style.display='inline-flex'}else{sp.style.display='none'}
  $('codeIn').value='';$('codeMsg').textContent='';$('codeMsg').className='msg';$('payModal').classList.add('on')}
 $('payClose').onclick=()=>$('payModal').classList.remove('on');
@@ -546,7 +547,7 @@ function renderLib(){
   a.href=tok?'/api/bundle/'+p.id+'.zip?token='+encodeURIComponent(tok):'/api/bundle/'+p.id+'.zip';
   a.download='TyperStudio-'+p.id+'.zip';row.appendChild(a);
   L.appendChild(d)})}
-$('ftLine').textContent=SHOP.line;applyLang();
+if(SHOP.line){$('ftLine').textContent=SHOP.line;$('ftLineWrap').style.display='inline';}applyLang();
 const qp=new URLSearchParams(location.search);
 const sid=qp.get('session_id');
 if(sid){

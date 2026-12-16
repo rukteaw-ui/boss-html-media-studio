@@ -63,7 +63,7 @@ const PAY={
  promptpay:'',      // เบอร์พร้อมเพย์ (เช่น 0812345678) หรือเลขบัตรประชาชน 13 หลัก
  truemoney:'',      // เบอร์ TrueMoney Wallet (ไม่บังคับ)
  truemoneyQR:'tmn-qr.png',  // พาธรูป QR ของ TrueMoney ถ้ามี เช่น 'tmn-qr.png' (ไม่บังคับ)
-  line:'wiphas'         // LINE ID สำหรับให้ลูกค้าส่งสลิป เช่น '@yourshop'
+  line:''         // LINE ID สำหรับให้ลูกค้าส่งสลิป เช่น '@yourshop'
 };
 function crc16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function ppPayload(id,amount){
