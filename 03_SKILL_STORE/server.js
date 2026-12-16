@@ -165,6 +165,59 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, unlocked, token: signToken(unlocked) });
   }
 
+const zlib = require('zlib');
+const CRC_TBL = new Uint32Array(256).map((_, n) => {
+  let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); return c >>> 0;
+});
+function crc32(buf) {
+  let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = CRC_TBL[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(entries) {
+  const locals = [], centrals = []; let offset = 0;
+  for (const { name, data } of entries) {
+    const nb = Buffer.from(name, 'utf8'), raw = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8');
+    const comp = zlib.deflateRawSync(raw), crc = crc32(raw);
+    const lh = Buffer.alloc(30 + nb.length);
+    lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0x0800, 6);
+    lh.writeUInt16LE(8, 8); lh.writeUInt32LE(crc, 14); lh.writeUInt32LE(comp.length, 18);
+    lh.writeUInt32LE(raw.length, 22); lh.writeUInt16LE(nb.length, 26); nb.copy(lh, 30);
+    locals.push(lh, comp);
+    const ch = Buffer.alloc(46 + nb.length);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6);
+    ch.writeUInt16LE(0x0800, 8); ch.writeUInt16LE(8, 10); ch.writeUInt32LE(crc, 16);
+    ch.writeUInt32LE(comp.length, 20); ch.writeUInt32LE(raw.length, 24); ch.writeUInt16LE(nb.length, 28);
+    ch.writeUInt32LE(offset, 42); nb.copy(ch, 46);
+    centrals.push(ch); offset += lh.length + comp.length;
+  }
+  const cd = Buffer.concat(centrals), eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(entries.length, 8); eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(cd.length, 12); eocd.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cd, eocd]);
+}
+
+  // 3b. ZIP Package Download (Thai How-to Guide + SKILL.md + any WAV/PNG assets)
+  const zm = url.pathname.match(/^\/api\/bundle\/([a-z-]+)\.zip$/);
+  if (req.method === 'GET' && zm) {
+    const id = zm[1];
+    if (!FREE.has(id)) {
+      const allowed = verifyToken(url.searchParams.get('token') || '');
+      if (!allowed || (!allowed.includes(id) && !allowed.includes('bundle'))) return sendJson(res, 403, { error: 'forbidden' });
+    }
+    const dir = path.join(ROOT, 'skills_pack', id);
+    if (!fs.existsSync(dir)) return sendJson(res, 404, { error: 'not found' });
+    const entries = [];
+    for (const f of fs.readdirSync(dir)) {
+      const out = f === 'README_GUIDE.md' ? '01_วิธีใช้งาน_อ่านก่อน.txt'
+        : f === 'SKILL.md' ? '02_SKILL_สำหรับวางใน_AI.md'
+        : f;
+      entries.push({ name: out, data: fs.readFileSync(path.join(dir, f)) });
+    }
+    const zipBuf = makeZip(entries);
+    const nice = 'TyperStudio-' + id.replace(/(^|-)([a-z])/g, (_, a, b) => a + b.toUpperCase()) + '.zip';
+    res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="' + nice + '"', 'Content-Length': zipBuf.length });
+    return res.end(zipBuf);
+  }
+
   // 3. Protected Skill Delivery (.md, .wav, .png)
   const m = url.pathname.match(/^\/api\/skill\/([a-z-]+)\/(SKILL\.md|README_GUIDE\.md|[a-z_]+\.(?:wav|png))$/);
   if (req.method === 'GET' && m) {

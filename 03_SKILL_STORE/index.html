@@ -401,9 +401,9 @@ function renderLib(){
   mk(T.copy,async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast(T.copy+' ✓')}catch(e){toast('Error — try Download')}},'or');
   mk(T.guide,async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('Load error')}},'ghost');
   const nice=p.id.replace(/(^|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
-  const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl;
-  a.href=tok?'/api/skill/'+p.id+'/SKILL.md?dl=1&token='+encodeURIComponent(tok):(p.tier==='free'?'/api/skill/'+p.id+'/SKILL.md?dl=1':'skills_pack/'+p.id+'/SKILL.md');
-  a.download='TyperStudio-'+nice+'.md';row.appendChild(a);
+  const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl+' (.zip)';
+  a.href=tok?'/api/bundle/'+p.id+'.zip?token='+encodeURIComponent(tok):'/api/bundle/'+p.id+'.zip';
+  a.download='TyperStudio-'+nice+'.zip';row.appendChild(a);
   if(p.id==='sfx-capcut-pack'){
    ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
     const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w.replace('.wav','').replace(/_/g,' ');
