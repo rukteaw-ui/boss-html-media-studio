@@ -21,7 +21,7 @@ const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString
 const ORDERS_FILE = path.join(ROOT, 'tools', 'orders.json');
 
 const FREE = new Set(['typewriter-starter', 'lyric-lite']);
-const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack'];
+const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack', 'viral-quotes', 'lofi-loops'];
 const LINK_MAP = {
   '6oUeV612EeQN2WVeOxcIE01': 'neon-code',
   'fZucMYh1C6khapn49TcIE00': 'night-terminal',
@@ -165,8 +165,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, unlocked, token: signToken(unlocked) });
   }
 
-  // 3. Protected Skill Delivery (.md and .wav)
-  const m = url.pathname.match(/^\/api\/skill\/([a-z-]+)\/(SKILL\.md|README_GUIDE\.md|[a-z_]+\.wav)$/);
+  // 3. Protected Skill Delivery (.md, .wav, .png)
+  const m = url.pathname.match(/^\/api\/skill\/([a-z-]+)\/(SKILL\.md|README_GUIDE\.md|[a-z_]+\.(?:wav|png))$/);
   if (req.method === 'GET' && m) {
     const [, id, file] = m;
     if (!FREE.has(id)) {

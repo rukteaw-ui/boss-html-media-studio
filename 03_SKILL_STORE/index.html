@@ -17,7 +17,7 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:auto;padding:0 22px}
 header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-weight:800;font-size:21px;letter-spacing:-.4px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.4px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .logo i{color:var(--ac);font-style:normal}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 15px "Prompt","Noto Sans Thai",sans-serif;cursor:pointer;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,20,24,.12)}
@@ -26,7 +26,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .btn.or:hover{background:linear-gradient(135deg,#EA580C,#C2410C);box-shadow:0 10px 26px rgba(234,88,12,.34)}
 .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink);background:#fff}
-.btn.sm{padding:8px 15px;font-size:13px}
+.btn.sm{padding:8px 14px;font-size:13px;white-space:nowrap}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .badge{background:var(--ac);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px;margin-left:2px}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:52px 0 38px}
@@ -108,7 +108,7 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
  </div>
 </div>
 
-<section id="catalog"><h2 id="catH">เลือกสกิล</h2><p class="sub" id="catSub">ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ</p><div class="grid" id="cards"></div></section>
+<section id="catalog"><h2 id="catH">เลือกสกิล</h2><p class="sub" id="catSub">ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ</p><div class="tabs" id="catTabs" style="justify-content:flex-start;max-width:none;margin-bottom:18px"></div><div class="grid" id="cards"></div></section>
 
 <section id="how"><h2 id="howH">ใช้งาน 3 ขั้น</h2><p class="sub" id="howSub">ไม่ต้องเขียนโค้ดเอง</p>
 <div class="steps">
@@ -141,15 +141,17 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:'wiphas',recvName:'วิภาส อ่อนน้อม',recvAcc:'06*-***-5055',
   qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
-const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops'];
 const PRODUCTS=[
- {id:'typewriter-starter',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
- {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
- {id:'neon-code',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
- {id:'night-terminal',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
- {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
- {id:'sfx-capcut-pack',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
- {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:156,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิลและแพ็กเสียงทั้งหมดในร้าน (4 ตัว) + อัปเดตใหม่ตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
+ {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
+ {id:'neon-code',cat:'video',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
+ {id:'night-terminal',cat:'video',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
+ {id:'shop-promo',cat:'video',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
+ {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"'},
+ {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
+ {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
+ {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:234,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX และกรอบ PNG ทั้งหมดในร้าน (6 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -172,8 +174,10 @@ const CARD_LOOP={
  'neon-code':['lyric[0] = "기다려"','lyric[0] = "คิดถึง"','lyric[0] = "会いたい"','lyric[0] = "miss u"'],
  'night-terminal':['> status: 사랑해','> status: ออนไลน์','> status: 接続中','> status: ONLINE'],
  'shop-promo':['sale("오늘만")','sale("ลด 50%")','sale("限定")','sale("TODAY")'],
+ 'viral-quotes':['"너만 생각해"','"แค่เธอทักมา"','"君だけ"','"just you"'],
  'sfx-capcut-pack':['🔊 ASMR Click','🔊 Soft Pop','🔊 Whoosh','🔊 CapCut 9:16'],
- 'bundle':['all("사랑해")','all("ครบทุกธีม")','all("全テーマ")','all("4-in-1")']
+ 'lofi-loops':['🖼 Editorial PNG','🖼 Neon Corners','🌧 Lo-fi Loop','✨ 1080×1920'],
+ 'bundle':['all("사랑해")','all("ครบ 6 ตัว")','all("全テーマ")','all("6-in-1")']
 };
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
 function fit(text,font,maxW,start){let s=start;g.font=font(s);while(g.measureText(text).width>maxW&&s>20){s-=2;g.font=font(s)}return s}
@@ -223,7 +227,7 @@ function frame(now){
  requestAnimationFrame(frame)}
 const tabs=$('tabs');
 function selectTab(id){cur=id;[...tabs.children].forEach(c=>c.classList.toggle('on',c.dataset.id===id))}
-PRODUCTS.filter(p=>p.id!=='bundle'&&p.id!=='sfx-capcut-pack').forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>selectTab(p.id);tabs.appendChild(b)});
+PRODUCTS.filter(p=>STY[p.id]).forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>selectTab(p.id);tabs.appendChild(b)});
 requestAnimationFrame(frame);
 
 /* ---------- CATALOG ---------- */
@@ -254,9 +258,12 @@ const I18N={
    'neon-code':'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',
    'night-terminal':'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',
    'shop-promo':'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',
+   'viral-quotes':'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',
    'sfx-capcut-pack':'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',
-   'bundle':'ปลดล็อกสกิลและแพ็กเสียงทั้งหมดในร้าน (4 ตัว) + อัปเดตใหม่ตามที่ร้านแจ้ง'
-  }
+   'lofi-loops':'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',
+   'bundle':'ปลดล็อกสกิล เสียง SFX และกรอบ PNG ทั้งหมดในร้าน (6 ตัว) คุ้มที่สุด'
+  },
+  cats:[['all','ทั้งหมด'],['free','🎁 ฟรี'],['video','🎬 สกิลทำคลิป'],['assets','🔊 เสียง & กราฟิก'],['bundle','⭐ เหมาทั้งร้าน']]
  },
  en:{
   libBtn:'My Library',hTitle:'AI Vertical 9:16 Typer Skills<br>Lyrics · Quotes · Shop Promos',
@@ -280,12 +287,15 @@ const I18N={
    'neon-code':'Blurred code background with purple/green neon glow — no watermark',
    'night-terminal':'Green/cyan terminal with scanlines for tech, status, and moody clips',
    'shop-promo':'Promo & ad typing skill with price badge and brand callout',
+   'viral-quotes':'Viral 9:16 quote & story clip skill for TikTok/IG Stories',
    'sfx-capcut-pack':'Royalty-free ASMR keyboard, pop, whoosh & chime (.wav) + CapCut 9:16 recipe',
-   'bundle':'Unlock all 4 paid skills & SFX packs + future updates announced by the store'
-  }
+   'lofi-loops':'Transparent 1080×1920 PNG overlays for CapCut + lo-fi loop skill',
+   'bundle':'Unlock all 6 paid skills, SFX packs & PNG overlays'
+  },
+  cats:[['all','All'],['free','🎁 Free'],['video','🎬 Video Skills'],['assets','🔊 SFX & Assets'],['bundle','⭐ Bundle']]
  }
 };
-let lang=localStorage.getItem('ts_lang')||'th';
+let lang=localStorage.getItem('ts_lang')||'th',curCat='all';
 function playSfxDemo(){
  try{
   const ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -299,6 +309,14 @@ function playSfxDemo(){
   });
  }catch(e){}
 }
+function renderCatTabs(){
+ const ct=$('catTabs');ct.innerHTML='';
+ I18N[lang].cats.forEach(([k,lbl])=>{
+  const b=document.createElement('button');b.className='tab'+(curCat===k?' on':'');b.textContent=lbl;
+  b.onclick=()=>{curCat=k;renderCatTabs();renderCards()};
+  ct.appendChild(b);
+ });
+}
 function applyLang(){
  const T=I18N[lang];
  $('libBtnLbl').textContent=T.libBtn;$('hTitle').innerHTML=T.hTitle;$('hLead').textContent=T.hLead;
@@ -310,13 +328,13 @@ function applyLang(){
  $('pStripe').textContent=T.stripeBtn;$('codeIn').placeholder=T.codePh;$('codeGo').textContent=T.codeGo;
  $('libH').textContent=T.libH;$('libSub').textContent=T.libSub;$('libFoot').textContent=T.libFoot;
  $('langBtn').textContent=lang==='th'?'EN / ไทย':'ไทย / EN';
- sync();
+ renderCatTabs();sync();
 }
 $('langBtn').onclick=()=>{lang=lang==='th'?'en':'th';localStorage.setItem('ts_lang',lang);applyLang()};
 
 function renderCards(){
  const c=$('cards');c.innerHTML='';const T=I18N[lang];
- PRODUCTS.forEach(p=>{
+ PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat).forEach(p=>{
   const d=document.createElement('div');d.className='card'+(p.tier==='bundle'?' bundle':'');
   const tag=p.tier==='free'?'<span class="tag free">'+T.free+'</span>':p.tier==='bundle'?'<span class="tag best">'+T.best+'</span>':'<span class="tag">39 '+T.thb+'</span>';
   const has=isOwned(p.id);
@@ -332,7 +350,7 @@ function renderCards(){
    const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='🔊 '+(lang==='th'?'ฟังเสียง':'Play SFX');
    pv.onclick=()=>{playSfxDemo();toast(lang==='th'?'กำลังเล่นเสียงตัวอย่าง ASMR':'Playing ASMR SFX sample')};
    acts.appendChild(pv);
-  }else if(p.id!=='bundle'&&p.id!=='sfx-capcut-pack'){
+  }else if(STY[p.id]){
    const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent=T.pv;
    pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
    acts.appendChild(pv);
@@ -388,6 +406,12 @@ function renderLib(){
   if(p.id==='sfx-capcut-pack'){
    ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
     const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w;
+    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+    aw.download=w;row.appendChild(aw);
+   });
+  }else if(p.id==='lofi-loops'){
+   ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
+    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🖼 '+w;
     aw.href=tok?'/api/skill/'+p.id+'/'+w+'?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
     aw.download=w;row.appendChild(aw);
    });
