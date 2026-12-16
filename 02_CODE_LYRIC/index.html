@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Code-Lyric Spark</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#111;color:#ddd;font-family:sans-serif;display:flex;gap:16px;padding:16px;height:100vh;box-sizing:border-box}
+#side{width:340px;display:flex;flex-direction:column;gap:8px}
+textarea{flex:1;background:#1b1b24;color:#eee;border:1px solid #444;border-radius:8px;padding:8px;font-size:14px}
+button{padding:10px;border:0;border-radius:8px;background:#a855f7;color:#fff;font-weight:700;cursor:pointer}
+label{font-size:13px}
+canvas{height:100%;aspect-ratio:9/16;border-radius:12px;background:#000}
+</style></head><body>
+<div id="side">
+<b>Code-Lyric Spark (9:16)</b>
+<label>เนื้อเพลง (1 บรรทัด = 1 ท่อน)</label>
+<textarea id="lyrics">ฉันจะไม่ลืมเธอ
+วนกลับมาทุกคืน
+ใจยังรอเธออยู่
+จนกว่าจะหมดเวลา</textarea>
+<label>วินาทีต่อท่อน <input id="sec" type="number" value="3" min="1" max="20" style="width:50px"></label>
+<button id="play">▶ เล่น</button>
+<button id="rec">⏺ เรนเดอร์เป็น WebM</button>
+<span id="st" style="font-size:12px"></span>
+</div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=1080,H=1920;
+const bgCode=['import { heart } from "memory";','const night = await rain();','function loop() { return you; }','while (true) { miss(you); }','export default love;','// feels.so(far)','let time = Date.now() - you;','if (alone) { sing(); }','console.log("forever");','return () => comeBack();'];
+const keys=['#c084fc','#4ade80','#f0abfc','#86efac','#a78bfa'];
+let t0=0,playing=false,rec=null,chunks=[];
+function lines(){return document.getElementById('lyrics').value.split('\n').filter(s=>s.trim())}
+function draw(now){
+  const t=(now-t0)/1000,per=+document.getElementById('sec').value,L=lines();
+  g.fillStyle='#05050a';g.fillRect(0,0,W,H);
+  // blurred scrolling code bg
+  g.save();g.filter='blur(5px)';g.font='bold 64px monospace';
+  for(let i=0;i<26;i++){g.fillStyle=keys[i%5]+'55';
+    g.fillText(bgCode[i%bgCode.length],-((t*40+i*90)%500),i*80+((t*30)%80)-40)}
+  g.restore();
+  g.fillStyle='rgba(5,5,10,.55)';g.fillRect(0,0,W,H);
+  // center band
+  g.fillStyle='rgba(10,10,25,.85)';g.fillRect(0,780,W,360);
+  g.fillStyle='#a855f7';g.fillRect(0,780,W,3);g.fillRect(0,1137,W,3);
+  const idx=Math.min(Math.floor(t/per),L.length-1),txt=L[idx]||'';
+  const p=Math.min(1,(t-idx*per)/(per*.6)),n=Math.ceil(txt.length*p);
+  const shown=txt.slice(0,n);
+  g.font='bold 96px "Noto Sans Thai",monospace';g.textBaseline='middle';
+  const full='"'+shown;let w=g.measureText(full).width;
+  const x=Math.max(40,(W-w)/2-20);
+  g.shadowColor='#4ade80';g.shadowBlur=40;
+  g.fillStyle='#fff';g.fillText('"'+shown,x,960);
+  g.fillStyle='#a855f7';g.shadowColor='#a855f7';
+  g.font='bold 56px monospace';g.fillText('lyric['+idx+'] =',40,850);
+  g.font='bold 96px "Noto Sans Thai",monospace';
+  if(Math.floor(t*2)%2==0||p<1){g.fillStyle='#4ade80';g.shadowColor='#4ade80';g.fillRect(x+w+8,905,14,110)}
+  g.shadowBlur=0;
+  if(playing&&t>per*L.length+1){stop();}
+  if(playing)requestAnimationFrame(draw);
+}
+function start(){t0=performance.now();playing=true;requestAnimationFrame(draw)}
+function stop(){playing=false;if(rec&&rec.state!=='inactive')rec.stop()}
+document.getElementById('play').onclick=start;
+document.getElementById('rec').onclick=()=>{
+  chunks=[];rec=new MediaRecorder(cv.captureStream(30),{mimeType:'video/webm',videoBitsPerSecond:8e6});
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='code-lyric.webm';a.click();document.getElementById('st').textContent='เสร็จแล้ว ✓'};
+  rec.start();document.getElementById('st').textContent='กำลังเรนเดอร์...';start();
+};
+draw(performance.now());
+</script></body></html>

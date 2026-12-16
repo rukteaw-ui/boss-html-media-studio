@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Typer Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d14;color:#e8e8f0;font-family:"Noto Sans Thai",system-ui,sans-serif;display:flex;min-height:100vh}
+#side{width:360px;padding:18px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #22222e;overflow:auto;max-height:100vh}
+h1{margin:0;font-size:20px}h1 span{color:#a855f7}
+.sec{font-size:12px;color:#9a9ab0;margin-bottom:-6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:90px;padding:10px 8px;border:2px solid #2a2a3a;border-radius:10px;background:#15151f;color:#ddd;cursor:pointer;text-align:center;font-size:13px}
+.chip.on{border-color:#a855f7;background:#25173a}
+textarea,input[type=text],input[type=number]{width:100%;background:#15151f;color:#eee;border:1px solid #333;border-radius:8px;padding:8px;font:inherit}
+textarea{height:140px}
+button.main{padding:12px;border:0;border-radius:10px;background:#a855f7;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+button.alt{background:#2b2b3d}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;min-width:0}
+canvas{max-width:100%;max-height:calc(100vh - 36px);border-radius:14px;box-shadow:0 0 60px #a855f755}
+small{color:#8a8aa0}
+</style></head><body>
+<div id="side">
+<h1>Typer <span>Studio</span></h1>
+<div class="sec">1. เลือกธีม</div>
+<div class="row" id="themes"></div>
+<div class="sec">2. ใส่ข้อความ (1 บรรทัด = 1 ท่อน)</div>
+<textarea id="txt">ลดสูงสุด 50%
+เฉพาะวันนี้เท่านั้น
+สั่งเลย ก่อนของหมด</textarea>
+<div class="sec">3. สัดส่วนวิดีโอ</div>
+<div class="row" id="ratios"></div>
+<div class="sec">4. ตั้งค่า</div>
+<div class="row"><label style="flex:1"><small>วินาทีต่อท่อน</small><input id="sec" type="number" value="3" min="1" max="20"></label>
+<label style="flex:1"><small>ชื่อแบรนด์/แฮนด์เดิล</small><input id="brand" type="text" placeholder="@yourshop"></label></div>
+<label><small>โลโก้ (ไม่บังคับ)</small><input id="logo" type="file" accept="image/*"></label>
+<label><small><input id="snd" type="checkbox" checked> เสียงพิมพ์คีย์บอร์ด</small></label>
+<button class="main" id="play">▶ ดูตัวอย่าง</button>
+<button class="main alt" id="rec">⏺ เรนเดอร์ &amp; ดาวน์โหลด WebM</button>
+<small id="st"></small>
+</div>
+<div id="stage"><canvas id="c"></canvas></div>
+<script>
+const THEMES={
+ neon:{name:'🟣 Neon',bg:'#05050a',acc:'#a855f7',acc2:'#4ade80',text:'#fff',cols:['#c084fc','#4ade80','#f0abfc','#86efac','#a78bfa'],label:i=>'lyric['+i+'] =',q:'"',
+  code:['import { heart } from "memory";','const night = await rain();','function loop() { return you; }','while (true) { miss(you); }','export default love;','let time = Date.now() - you;']},
+ shop:{name:'🛒 Shop',bg:'#0a0604',acc:'#fb923c',acc2:'#facc15',text:'#fff7ed',cols:['#fb923c','#facc15','#f87171','#fdba74'],label:i=>'promo['+i+'] =',q:'"',
+  code:['const price = 99;','cart.add(item);','if (stock > 0) buy();','sale.start("TODAY");','order.confirm();','shipping.free = true;']},
+ cmd:{name:'🖥 Command',bg:'#020a08',acc:'#22d3ee',acc2:'#4ade80',text:'#d1fae5',cols:['#22d3ee','#34d399','#67e8f9','#6ee7b7'],label:i=>'> status['+i+']',q:'',
+  code:['camera[01] = ONLINE;','camera[02] = ONLINE;','nvr.record(true);','uptime: 99.98%','alert.motion = false;','link.secure("tls");']}
+};
+const RATIOS={'9:16':[1080,1920],'1:1':[1080,1080],'16:9':[1920,1080]};
+let theme='neon',ratio='9:16',logoImg=null,playing=false,t0=0,rec=null,chunks=[],lastN=-1,lastIdx=-1,actx=null,adest=null;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+function chips(el,items,cur,cb){el.innerHTML='';items.forEach(([k,l])=>{const b=document.createElement('div');b.className='chip'+(k===cur?' on':'');b.textContent=l;b.onclick=()=>{cb(k);[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');if(!playing)draw(t0?performance.now():performance.now())};el.appendChild(b)})}
+chips($('themes'),Object.entries(THEMES).map(([k,v])=>[k,v.name]),theme,k=>theme=k);
+chips($('ratios'),Object.keys(RATIOS).map(k=>[k,k]),ratio,k=>{ratio=k;sizeCanvas();});
+function sizeCanvas(){[cv.width,cv.height]=RATIOS[ratio];if(!playing)draw(performance.now())}
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f){logoImg=null;return}const im=new Image();im.onload=()=>{logoImg=im;if(!playing)draw(performance.now())};im.src=URL.createObjectURL(f)};
+function lines(){return $('txt').value.split('\n').filter(s=>s.trim())}
+function initAudio(){if(actx)return;actx=new AudioContext();adest=actx.createMediaStreamDestination()}
+function click(){if(!actx||!$('snd').checked)return;const o=actx.createOscillator(),gn=actx.createGain();o.type='square';o.frequency.value=900+Math.random()*500;gn.gain.setValueAtTime(.07,actx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.04);o.connect(gn);gn.connect(actx.destination);gn.connect(adest);o.start();o.stop(actx.currentTime+.05)}
+function draw(now){
+ const W=cv.width,H=cv.height,s=Math.min(W,H)/1080,Th=THEMES[theme];
+ const t=Math.max(0,(now-t0)/1000),per=+$('sec').value||3,L=lines().length?lines():[' '];
+ g.shadowBlur=0;g.fillStyle=Th.bg;g.fillRect(0,0,W,H);
+ g.save();g.filter='blur('+5*s+'px)';g.font='bold '+64*s+'px monospace';g.textBaseline='alphabetic';
+ for(let i=0;i<Math.ceil(H/(80*s))+2;i++){g.fillStyle=Th.cols[i%Th.cols.length]+'55';
+  g.fillText(Th.code[i%Th.code.length],-((t*40+i*90)%500)*s,i*80*s+((t*30)%80)*s-40*s)}
+ g.restore();
+ g.fillStyle='rgba(5,5,10,.55)';g.fillRect(0,0,W,H);
+ const bh=360*s,by=H/2-bh/2;
+ g.fillStyle='rgba(8,8,18,.85)';g.fillRect(0,by,W,bh);
+ g.fillStyle=Th.acc;g.fillRect(0,by,W,3*s);g.fillRect(0,by+bh,W,3*s);
+ const idx=Math.min(Math.floor(t/per),L.length-1),txt=L[idx];
+ const p=playing||rec?Math.min(1,(t-idx*per)/(per*.6)):1,n=Math.ceil(txt.length*p),shown=txt.slice(0,n);
+ if(playing&&(n!==lastN||idx!==lastIdx)&&n>0){click();lastN=n;lastIdx=idx}
+ // auto-fit font
+ let fs=96*s;g.font='bold '+fs+'px "Noto Sans Thai",monospace';
+ const fullW=g.measureText(Th.q+txt+Th.q+')').width;const maxW=W-120*s;
+ if(fullW>maxW){fs*=maxW/fullW;g.font='bold '+fs+'px "Noto Sans Thai",monospace'}
+ g.textBaseline='middle';
+ const w=g.measureText(Th.q+shown).width,x=Math.max(60*s,(W-g.measureText(Th.q+txt+Th.q).width)/2);
+ g.shadowColor=Th.acc2;g.shadowBlur=40*s;g.fillStyle=Th.text;g.fillText(Th.q+shown,x,H/2+20*s);
+ g.shadowColor=Th.acc;g.fillStyle=Th.acc;g.font='bold '+56*s+'px monospace';
+ g.fillText(Th.label(idx),60*s,by+70*s);
+ if(Math.floor(t*2)%2===0||p<1){g.shadowColor=Th.acc2;g.fillStyle=Th.acc2;g.fillRect(x+w+8*s,H/2+20*s-fs*.55,14*s,fs*1.1)}
+ g.shadowBlur=0;
+ // brand + logo
+ if(logoImg){const lh=110*s,lw=logoImg.width/logoImg.height*lh;g.drawImage(logoImg,60*s,60*s,lw,lh)}
+ const br=$('brand').value;if(br){g.font='bold '+44*s+'px "Noto Sans Thai",sans-serif';g.fillStyle=Th.acc;g.textBaseline='alphabetic';g.textAlign='center';g.fillText(br,W/2,H-80*s);g.textAlign='left'}
+ if(playing){if(t>per*L.length+1){stop()}else requestAnimationFrame(draw)}
+}
+function start(){initAudio();if(actx.state==='suspended')actx.resume();lastN=-1;lastIdx=-1;t0=performance.now();playing=true;requestAnimationFrame(draw)}
+function stop(){playing=false;if(rec&&rec.state!=='inactive')rec.stop();draw(performance.now())}
+$('play').onclick=start;
+$('rec').onclick=()=>{
+ initAudio();chunks=[];
+ const stream=cv.captureStream(30);adest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+ rec=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:8e6});
+ rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='typer-'+theme+'-'+ratio.replace(':','x')+'.webm';a.click();$('st').textContent='เสร็จแล้ว ✓ ดาวน์โหลดไฟล์แล้ว';rec=null};
+ rec.start();$('st').textContent='กำลังเรนเดอร์... (รอจนจบ)';start();
+};
+['txt','brand','sec'].forEach(i=>$(i).addEventListener('input',()=>{if(!playing)draw(performance.now())}));
+sizeCanvas();
+</script></body></html>
