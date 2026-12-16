@@ -230,20 +230,38 @@ $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('codeGo').click()};
 /* ---------- LIBRARY ---------- */
 function openLib(){renderLib();$('drawer').classList.add('on')}
 $('openLib').onclick=openLib;$('libClose').onclick=()=>$('drawer').classList.remove('on');
-async function getMd(id,f){const r=await fetch('skills_pack/'+id+'/'+f);if(!r.ok)throw new Error(r.status);return r.text()}
+async function getMd(id,f){
+ const tok=localStorage.getItem('ts_token')||'';
+ const url=tok?'/api/skill/'+id+'/'+f+'?token='+encodeURIComponent(tok):'skills_pack/'+id+'/'+f;
+ const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
 function renderLib(){
  const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&o.includes(p.id));
  if(!items.length){L.innerHTML='<p class="hint" style="margin-top:18px">ยังไม่มีสกิลในคลัง กด "รับฟรี" ที่ Starter หรือปลดล็อกสกิลที่ซื้อ</p>';return}
+ const tok=localStorage.getItem('ts_token')||'';
  items.forEach(p=>{
   const d=document.createElement('div');d.className='lib';d.innerHTML='<h4>'+p.name+' <span class="tag '+(p.tier==='free'?'free':'')+'">'+(p.tier==='free'?'ฟรี':'ปลดล็อกแล้ว')+'</span></h4><div class="row"></div>';
   const row=d.querySelector('.row');let pre=null;
   const mk=(t,fn,cls)=>{const b=document.createElement('button');b.className='btn sm '+(cls||'');b.textContent=t;b.onclick=fn;row.appendChild(b)};
   mk('คัดลอก SKILL.md',async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast('คัดลอก SKILL.md แล้ว วางลงแอป AI ได้เลย')}catch(e){toast('คัดลอกไม่ได้ ลองใช้ปุ่มดาวน์โหลดแทน')}},'or');
   mk('อ่านคู่มือ',async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('โหลดคู่มือไม่ได้ (ต้องเปิดผ่านเว็บเซิร์ฟเวอร์)')}},'ghost');
-  const a=document.createElement('a');a.className='btn sm ghost';a.textContent='ดาวน์โหลด';a.href='skills_pack/'+p.id+'/SKILL.md';a.download=p.id+'-SKILL.md';row.appendChild(a);
+  const a=document.createElement('a');a.className='btn sm ghost';a.textContent='ดาวน์โหลด';
+  a.href=tok?'/api/skill/'+p.id+'/SKILL.md?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/SKILL.md';
+  a.download=p.id+'-SKILL.md';row.appendChild(a);
   L.appendChild(d)})}
 $('ftLine').textContent=SHOP.line;sync();
-const u=new URLSearchParams(location.search).get('unlock');
+const qp=new URLSearchParams(location.search);
+const sid=qp.get('session_id');
+if(sid){
+ fetch('/api/verify?session_id='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
+  if(d&&d.ok){
+   if(d.token)localStorage.setItem('ts_token',d.token);
+   store.set([...owned(),...d.unlocked]);
+   sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');openLib();
+   history.replaceState(null,'',location.pathname);
+  }else{toast('กำลังรอการยืนยันจาก Stripe กรุณารีเฟรชอีกครั้ง')}
+ }).catch(()=>toast('เชื่อมต่อระบบตรวจสอบไม่ได้'));
+}
+const u=qp.get('unlock');
 if(u&&(u==='bundle'||PAID.includes(u))){
  store.set([...owned(),...(u==='bundle'?PAID.concat('bundle'):[u])]);
  sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');openLib();
