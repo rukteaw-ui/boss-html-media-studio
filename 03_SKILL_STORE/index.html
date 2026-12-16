@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAF7F2;--ink:#141418;--ac:#EA580C;--ac2:#C2410C;--mut:#64646E;--line:#E8E0D5;--card:#FFFFFF;--soft:#FFF4EC}
 *{box-sizing:border-box}
@@ -92,16 +92,16 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 <div class="hero">
  <div>
   <div class="eyebrow">AI Skills · Vertical 9:16</div>
-  <h1>สกิล AI ทำคลิปเนื้อเพลง<br>พิมพ์ดีดแนวตั้ง ใน 1 นาที</h1>
-  <p class="lead">ซื้อไฟล์สกิลครั้งเดียว วางให้ Gemini / Antigravity / Claude Code แล้วได้วิดีโอ 9:16 พร้อมโพสต์ ลองพิมพ์ท่อนฮุคทางขวาเพื่อดูผลสดๆ ได้เลย</p>
+  <h1>สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า</h1>
+  <p class="lead">ใส่ข้อความ คำคม โปรโมชัน หรือเนื้อเพลง ให้ Gemini / Antigravity / Claude Code เรนเดอร์เป็นวิดีโอ 9:16 พร้อมลง TikTok &amp; Reels</p>
   <div class="cta"><a class="btn or" href="#catalog">ดูสินค้า</a><a class="btn ghost" href="#how">ใช้งานยังไง</a></div>
   <div class="trust"><span>✓ ฟรี 2 สกิล</span><span>✓ 39 บาท/สกิล ไม่มีลายน้ำ</span><span>✓ เหมาทั้งร้าน 99 บาท</span></div>
  </div>
  <div class="stagebox">
   <div class="phone"><canvas id="stage" width="540" height="960"></canvas></div>
   <div class="tabs" id="tabs"></div>
-  <input class="try" id="try" maxlength="40" value="너를 기다리고 있어" aria-label="ลองพิมพ์ท่อนฮุค">
-  <div class="hint">พิมพ์ได้สูงสุด 40 ตัวอักษร · ตัวอย่างเท่านั้น ไฟล์จริงสร้างด้วยสกิล</div>
+  <input class="try" id="try" maxlength="40" value="" placeholder="พิมพ์ข้อความลองเองได้ (เว้นว่าง = วนทุกภาษาอัตโนมัติ)" aria-label="ลองพิมพ์ข้อความ">
+  <div class="hint">วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)</div>
  </div>
 </div>
 
@@ -161,17 +161,28 @@ const STY={
  'shop-promo':{bg:'#0A0604',fg:'#FFF7ED',ac:'#FB923C',ac2:'#FACC15',mode:'promo'}
 };
 const CODEBG=['import { heart } from "memory";','const night = await rain();','while (true) { miss(you); }','export default love;','let time = Date.now() - you;','if (alone) { sing(); }'];
+const LANG_LOOP=['너를 기다리고 있어','ฉันจะรอเธออยู่ตรงนี้','ずっとそばにいるよ','waiting for you'];
+const CARD_LOOP={
+ 'typewriter-starter':['type("사랑해")','type("รักนะ")','type("好きだよ")','type("love you")'],
+ 'lyric-lite':['너를 기다릴게','รอเธออยู่ตรงนี้','ずっと待ってる','waiting for you'],
+ 'neon-code':['lyric[0] = "기다려"','lyric[0] = "คิดถึง"','lyric[0] = "会いたい"','lyric[0] = "miss u"'],
+ 'night-terminal':['> status: 사랑해','> status: ออนไลน์','> status: 接続中','> status: ONLINE'],
+ 'shop-promo':['sale("오늘만")','sale("ลด 50%")','sale("限定")','sale("TODAY")'],
+ 'bundle':['all("사랑해")','all("ครบทุกธีม")','all("全テーマ")','all("4-in-1")']
+};
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
 function fit(text,font,maxW,start){let s=start;g.font=font(s);while(g.measureText(text).width>maxW&&s>20){s-=2;g.font=font(s)}return s}
 function frame(now){
- const st=STY[cur],t=now/1000,txt=$('try').value||' ';
- const cps=st.mode==='cass'?12:st.mode==='term'?18:16,dur=txt.length/cps,cyc=dur+2.2,tt=t%cyc;
+ const st=STY[cur],t=now/1000,custom=$('try').value.trim();
+ const cps=st.mode==='cass'?12:st.mode==='term'?18:16,cyc=3.6;
+ const txt=custom||LANG_LOOP[Math.floor(t/cyc)%LANG_LOOP.length];
+ const tt=t%cyc;
  const n=st.mode==='lite'?txt.length:Math.min(txt.length,Math.floor(tt*cps)),shown=txt.slice(0,n);
  const fade=st.mode==='lite'?Math.min(1,tt/.4):1;
  g.shadowBlur=0;g.globalAlpha=1;g.fillStyle=st.bg;g.fillRect(0,0,W,H);g.textBaseline='middle';g.textAlign='left';
  const blink=Math.floor(t*2)%2===0||n<txt.length;
  const bgLines=(col,alpha,blur)=>{g.save();g.filter='blur('+blur+'px)';g.font='bold 32px monospace';g.textBaseline='alphabetic';for(let i=0;i<16;i++){g.fillStyle=col[i%col.length]+alpha;g.fillText(CODEBG[i%6],-((t*20+i*45)%250),i*60+((t*15)%60)-10)}g.restore();g.textBaseline='middle'};
- const FS=s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","JetBrains Mono",monospace';
+ const FS=s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","Noto Sans JP","JetBrains Mono",monospace';
  if(st.mode==='neon'||st.mode==='promo'){
   bgLines(st.mode==='neon'?['#c084fc','#4ade80','#f0abfc']:['#fb923c','#facc15','#f87171'],'55',3);
   g.fillStyle='rgba(5,5,10,.55)';g.fillRect(0,0,W,H);
@@ -191,12 +202,12 @@ function frame(now){
  }else if(st.mode==='cass'){
   for(let i=0;i<600;i++){g.fillStyle='rgba(60,40,20,'+(.04+((i*37)%7)/100)+')';g.fillRect((i*97+Math.floor(t*10)*13)%W,(i*53)%H,2,2)}
   g.fillStyle=st.ac;g.font='bold 16px "JetBrains Mono",monospace';g.fillText('SIDE A · DEMO',34,100);
-  const s=fit(txt,FS,W-80,44);g.font='bold '+s+'px "Courier Prime","Noto Sans Thai",monospace';g.fillStyle=st.fg;
+  const s=fit(txt,FS,W-80,44);g.font='bold '+s+'px "Courier Prime","Noto Sans Thai","Noto Sans KR","Noto Sans JP",monospace';g.fillStyle=st.fg;
   g.fillText(shown,40,470+Math.sin(n*2.3));const w=g.measureText(shown).width;g.fillStyle=st.ac;g.fillRect(40,470+s*.6,Math.max(40,w),3);
   g.fillStyle='#C9B8A3';g.fillRect(40,850,W-80,6);g.fillStyle=st.ac;g.fillRect(40,850,(W-80)*(tt/cyc),6);
   [150,W-150].forEach(cx=>{g.save();g.translate(cx,800);g.rotate(t*2);g.strokeStyle=st.fg;g.lineWidth=3;g.beginPath();g.arc(0,0,22,0,6.3);g.stroke();for(let k=0;k<3;k++){g.rotate(2.094);g.beginPath();g.moveTo(0,0);g.lineTo(22,0);g.stroke()}g.restore()});
  }else if(st.mode==='lite'){
-  const s=fit(txt,s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","Inter",sans-serif',W-80,52);g.font='bold '+s+'px "Noto Sans Thai","Noto Sans KR","Inter",sans-serif';
+  const s=fit(txt,s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","Noto Sans JP","Inter",sans-serif',W-80,52);g.font='bold '+s+'px "Noto Sans Thai","Noto Sans KR","Noto Sans JP","Inter",sans-serif';
   g.globalAlpha=fade;g.fillStyle=st.fg;g.textAlign='center';g.fillText(txt,W/2,470-(1-fade)*-20);
   g.fillStyle=st.ac;g.fillRect(W/2-g.measureText(txt).width/2,470+s*.7,g.measureText(txt).width*Math.min(1,tt/2),4);g.globalAlpha=1;
  }else{
@@ -213,13 +224,16 @@ requestAnimationFrame(frame);
 /* ---------- CATALOG ---------- */
 const owned=()=>store.get();
 function isOwned(id){const o=owned();return o.includes(id)||(id==='bundle'&&PAID.every(x=>o.includes(x)))}
+let loopTick=0;
+setInterval(()=>{loopTick++;document.querySelectorAll('.thumb[data-pid]').forEach(el=>{const arr=CARD_LOOP[el.dataset.pid];if(arr)el.textContent=arr[loopTick%arr.length]})},2200);
 function renderCards(){
  const c=$('cards');c.innerHTML='';
  PRODUCTS.forEach(p=>{
   const d=document.createElement('div');d.className='card'+(p.tier==='bundle'?' bundle':'');
   const tag=p.tier==='free'?'<span class="tag free">ฟรี</span>':p.tier==='bundle'?'<span class="tag best">คุ้มสุด</span>':'<span class="tag">39 บาท</span>';
   const has=isOwned(p.id);
-  d.innerHTML='<div class="thumb" style="'+p.th+'">'+p.demo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
+  const arr=CARD_LOOP[p.id];const initDemo=arr?arr[loopTick%arr.length]:p.demo;
+  d.innerHTML='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
    '<div class="price">'+(p.price?p.price+' บาท':'0 บาท')+(p.was?' <s>'+p.was+' บาท</s>':'')+'</div>';
   const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
