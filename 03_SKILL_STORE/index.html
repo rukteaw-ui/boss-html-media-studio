@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAF7F2;--ink:#141418;--ac:#EA580C;--ac2:#C2410C;--mut:#64646E;--line:#E8E0D5;--card:#FFFFFF;--soft:#FFF4EC}
 *{box-sizing:border-box}
@@ -100,7 +100,7 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
  <div class="stagebox">
   <div class="phone"><canvas id="stage" width="540" height="960"></canvas></div>
   <div class="tabs" id="tabs"></div>
-  <input class="try" id="try" maxlength="40" value="ฉันจะรอเธออยู่ตรงนี้" aria-label="ลองพิมพ์ท่อนฮุค">
+  <input class="try" id="try" maxlength="40" value="너를 기다리고 있어" aria-label="ลองพิมพ์ท่อนฮุค">
   <div class="hint">พิมพ์ได้สูงสุด 40 ตัวอักษร · ตัวอย่างเท่านั้น ไฟล์จริงสร้างด้วยสกิล</div>
  </div>
 </div>
@@ -141,7 +141,7 @@ const SHOP={line:'wiphas',recvName:'วิภาส อ่อนน้อม',re
 const PAID=['neon-code','night-terminal','shop-promo'];
 const PRODUCTS=[
  {id:'typewriter-starter',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("hello")|'},
- {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'ท่อนฮุคของคุณ'},
+ {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
  {id:'neon-code',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "..."'},
  {id:'night-terminal',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: online'},
  {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale.start()'},
@@ -171,7 +171,7 @@ function frame(now){
  g.shadowBlur=0;g.globalAlpha=1;g.fillStyle=st.bg;g.fillRect(0,0,W,H);g.textBaseline='middle';g.textAlign='left';
  const blink=Math.floor(t*2)%2===0||n<txt.length;
  const bgLines=(col,alpha,blur)=>{g.save();g.filter='blur('+blur+'px)';g.font='bold 32px monospace';g.textBaseline='alphabetic';for(let i=0;i<16;i++){g.fillStyle=col[i%col.length]+alpha;g.fillText(CODEBG[i%6],-((t*20+i*45)%250),i*60+((t*15)%60)-10)}g.restore();g.textBaseline='middle'};
- const FS=s=>'bold '+s+'px "Noto Sans Thai","JetBrains Mono",monospace';
+ const FS=s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","JetBrains Mono",monospace';
  if(st.mode==='neon'||st.mode==='promo'){
   bgLines(st.mode==='neon'?['#c084fc','#4ade80','#f0abfc']:['#fb923c','#facc15','#f87171'],'55',3);
   g.fillStyle='rgba(5,5,10,.55)';g.fillRect(0,0,W,H);
@@ -196,7 +196,7 @@ function frame(now){
   g.fillStyle='#C9B8A3';g.fillRect(40,850,W-80,6);g.fillStyle=st.ac;g.fillRect(40,850,(W-80)*(tt/cyc),6);
   [150,W-150].forEach(cx=>{g.save();g.translate(cx,800);g.rotate(t*2);g.strokeStyle=st.fg;g.lineWidth=3;g.beginPath();g.arc(0,0,22,0,6.3);g.stroke();for(let k=0;k<3;k++){g.rotate(2.094);g.beginPath();g.moveTo(0,0);g.lineTo(22,0);g.stroke()}g.restore()});
  }else if(st.mode==='lite'){
-  const s=fit(txt,s=>'bold '+s+'px "Noto Sans Thai","Inter",sans-serif',W-80,52);g.font='bold '+s+'px "Noto Sans Thai","Inter",sans-serif';
+  const s=fit(txt,s=>'bold '+s+'px "Noto Sans Thai","Noto Sans KR","Inter",sans-serif',W-80,52);g.font='bold '+s+'px "Noto Sans Thai","Noto Sans KR","Inter",sans-serif';
   g.globalAlpha=fade;g.fillStyle=st.fg;g.textAlign='center';g.fillText(txt,W/2,470-(1-fade)*-20);
   g.fillStyle=st.ac;g.fillRect(W/2-g.measureText(txt).width/2,470+s*.7,g.measureText(txt).width*Math.min(1,tt/2),4);g.globalAlpha=1;
  }else{
