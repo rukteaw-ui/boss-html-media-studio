@@ -141,14 +141,15 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:'wiphas',recvName:'วิภาส อ่อนน้อม',recvAcc:'06*-***-5055',
   qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
-const PAID=['neon-code','night-terminal','shop-promo'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack'];
 const PRODUCTS=[
  {id:'typewriter-starter',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
  {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
  {id:'neon-code',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
  {id:'night-terminal',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
  {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
- {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:117,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิลเสียเงินทั้ง 3 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'sfx-capcut-pack',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
+ {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:156,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิลและแพ็กเสียงทั้งหมดในร้าน (4 ตัว) + อัปเดตใหม่ตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -171,6 +172,7 @@ const CARD_LOOP={
  'neon-code':['lyric[0] = "기다려"','lyric[0] = "คิดถึง"','lyric[0] = "会いたい"','lyric[0] = "miss u"'],
  'night-terminal':['> status: 사랑해','> status: ออนไลน์','> status: 接続中','> status: ONLINE'],
  'shop-promo':['sale("오늘만")','sale("ลด 50%")','sale("限定")','sale("TODAY")'],
+ 'sfx-capcut-pack':['🔊 ASMR Click','🔊 Soft Pop','🔊 Whoosh','🔊 CapCut 9:16'],
  'bundle':['all("사랑해")','all("ครบทุกธีม")','all("全テーマ")','all("4-in-1")']
 };
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
@@ -221,7 +223,7 @@ function frame(now){
  requestAnimationFrame(frame)}
 const tabs=$('tabs');
 function selectTab(id){cur=id;[...tabs.children].forEach(c=>c.classList.toggle('on',c.dataset.id===id))}
-PRODUCTS.filter(p=>p.id!=='bundle').forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>selectTab(p.id);tabs.appendChild(b)});
+PRODUCTS.filter(p=>p.id!=='bundle'&&p.id!=='sfx-capcut-pack').forEach(p=>{const b=document.createElement('button');b.className='tab'+(p.id===cur?' on':'');b.dataset.id=p.id;b.textContent=p.name;b.onclick=()=>selectTab(p.id);tabs.appendChild(b)});
 requestAnimationFrame(frame);
 
 /* ---------- CATALOG ---------- */
@@ -252,7 +254,8 @@ const I18N={
    'neon-code':'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',
    'night-terminal':'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',
    'shop-promo':'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',
-   'bundle':'ปลดล็อกสกิลเสียเงินทั้ง 3 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง'
+   'sfx-capcut-pack':'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',
+   'bundle':'ปลดล็อกสกิลและแพ็กเสียงทั้งหมดในร้าน (4 ตัว) + อัปเดตใหม่ตามที่ร้านแจ้ง'
   }
  },
  en:{
@@ -277,11 +280,25 @@ const I18N={
    'neon-code':'Blurred code background with purple/green neon glow — no watermark',
    'night-terminal':'Green/cyan terminal with scanlines for tech, status, and moody clips',
    'shop-promo':'Promo & ad typing skill with price badge and brand callout',
-   'bundle':'Unlock all 3 paid skills + future updates announced by the store'
+   'sfx-capcut-pack':'Royalty-free ASMR keyboard, pop, whoosh & chime (.wav) + CapCut 9:16 recipe',
+   'bundle':'Unlock all 4 paid skills & SFX packs + future updates announced by the store'
   }
  }
 };
 let lang=localStorage.getItem('ts_lang')||'th';
+function playSfxDemo(){
+ try{
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  [0,0.09,0.18,0.34].forEach((dt,i)=>{
+   const o=ac.createOscillator(),gn=ac.createGain();
+   o.type=i<2?'square':i===2?'triangle':'sine';
+   o.frequency.value=[1400,1200,520,1046][i];
+   gn.gain.setValueAtTime(0.1,ac.currentTime+dt);
+   gn.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dt+(i===3?0.25:0.06));
+   o.connect(gn);gn.connect(ac.destination);o.start(ac.currentTime+dt);o.stop(ac.currentTime+dt+0.26);
+  });
+ }catch(e){}
+}
 function applyLang(){
  const T=I18N[lang];
  $('libBtnLbl').textContent=T.libBtn;$('hTitle').innerHTML=T.hTitle;$('hLead').textContent=T.hLead;
@@ -311,7 +328,11 @@ function renderCards(){
   b.textContent=has?T.owned:(p.tier==='free'?T.getFree:T.buy+' '+p.price+' '+T.thb);
   b.onclick=()=>{if(has)openLib();else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast(p.name+' ✓');openLib()}else openPay(p)};
   acts.appendChild(b);
-  if(p.id!=='bundle'){
+  if(p.id==='sfx-capcut-pack'){
+   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='🔊 '+(lang==='th'?'ฟังเสียง':'Play SFX');
+   pv.onclick=()=>{playSfxDemo();toast(lang==='th'?'กำลังเล่นเสียงตัวอย่าง ASMR':'Playing ASMR SFX sample')};
+   acts.appendChild(pv);
+  }else if(p.id!=='bundle'&&p.id!=='sfx-capcut-pack'){
    const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent=T.pv;
    pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
    acts.appendChild(pv);
@@ -352,7 +373,7 @@ async function getMd(id,f){
  const url=tok?'/api/skill/'+id+'/'+f+'?token='+encodeURIComponent(tok):'skills_pack/'+id+'/'+f;
  const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
 function renderLib(){
- const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&o.includes(p.id));const T=I18N[lang];
+ const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&p.id!=='sfx-capcut-pack'&&o.includes(p.id));const T=I18N[lang];
  if(!items.length){L.innerHTML='<p class="hint" style="margin-top:18px">'+T.libEmpty+'</p>';return}
  const tok=localStorage.getItem('ts_token')||'';
  items.forEach(p=>{
@@ -364,6 +385,13 @@ function renderLib(){
   const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl;
   a.href=tok?'/api/skill/'+p.id+'/SKILL.md?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/SKILL.md';
   a.download=p.id+'-SKILL.md';row.appendChild(a);
+  if(p.id==='sfx-capcut-pack'){
+   ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
+    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w;
+    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+    aw.download=w;row.appendChild(aw);
+   });
+  }
   L.appendChild(d)})}
 $('ftLine').textContent=SHOP.line;applyLang();
 const qp=new URLSearchParams(location.search);

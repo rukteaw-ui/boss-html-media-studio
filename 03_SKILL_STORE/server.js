@@ -21,7 +21,7 @@ const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString
 const ORDERS_FILE = path.join(ROOT, 'tools', 'orders.json');
 
 const FREE = new Set(['typewriter-starter', 'lyric-lite']);
-const PAID = ['neon-code', 'night-terminal', 'shop-promo'];
+const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack'];
 const LINK_MAP = {
   '6oUeV612EeQN2WVeOxcIE01': 'neon-code',
   'fZucMYh1C6khapn49TcIE00': 'night-terminal',
@@ -31,7 +31,7 @@ const LINK_MAP = {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/markdown; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8'
+  '.wav': 'audio/wav', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8'
 };
 
 function loadOrders() {
@@ -165,8 +165,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, unlocked, token: signToken(unlocked) });
   }
 
-  // 3. Protected Skill Delivery
-  const m = url.pathname.match(/^\/api\/skill\/([a-z-]+)\/(SKILL\.md|README_GUIDE\.md)$/);
+  // 3. Protected Skill Delivery (.md and .wav)
+  const m = url.pathname.match(/^\/api\/skill\/([a-z-]+)\/(SKILL\.md|README_GUIDE\.md|[a-z_]+\.wav)$/);
   if (req.method === 'GET' && m) {
     const [, id, file] = m;
     if (!FREE.has(id)) {
@@ -175,7 +175,7 @@ const server = http.createServer(async (req, res) => {
     }
     const fp = path.join(ROOT, 'skills_pack', id, file);
     if (!fs.existsSync(fp)) return sendJson(res, 404, { error: 'not found' });
-    res.writeHead(200, { 'Content-Type': 'text/markdown; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
     return fs.createReadStream(fp).pipe(res);
   }
 
