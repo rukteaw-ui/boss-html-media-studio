@@ -15,8 +15,8 @@ const path = require('path');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8080);
-const STRIPE_KEY = process.env.STRIPE_SECRET_KEY || '';
-const WH_SECRET = process.env.STRIPE_WEBHOOK_SECRET || '';
+const STRIPE_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
+const WH_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString('hex');
 const ORDERS_FILE = path.join(ROOT, 'tools', 'orders.json');
 
@@ -51,18 +51,24 @@ function verifyToken(tok) {
   if (!tok || !tok.includes('.')) return null;
   const [payload, sig] = tok.split('.');
   const expSig = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
-  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expSig))) return null;
+  if (sig.length !== expSig.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expSig))) return null;
   const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
   return data.exp > Date.now() ? data.p : null;
 }
 
 function verifyStripeSig(rawBody, sigHeader) {
   if (!WH_SECRET || !sigHeader) return false;
-  const parts = Object.fromEntries(sigHeader.split(',').map(kv => kv.split('=')));
-  if (!parts.t || !parts.v1) return false;
-  if (Math.abs(Date.now() / 1000 - Number(parts.t)) > 300) return false;
-  const expected = crypto.createHmac('sha256', WH_SECRET).update(parts.t + '.' + rawBody).digest('hex');
-  return crypto.timingSafeEqual(Buffer.from(parts.v1), Buffer.from(expected));
+  let t = ''; const v1s = [];
+  for (const part of sigHeader.split(',')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim(), v = part.slice(idx + 1).trim();
+    if (k === 't') t = v;
+    else if (k === 'v1') v1s.push(v);
+  }
+  if (!t || !v1s.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const expected = crypto.createHmac('sha256', WH_SECRET).update(t + '.' + rawBody).digest('hex');
+  return v1s.some(v => v.length === expected.length && crypto.timingSafeEqual(Buffer.from(v), Buffer.from(expected)));
 }
 
 function stripeGet(apiPath) {
