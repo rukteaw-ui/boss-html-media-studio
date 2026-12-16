@@ -127,16 +127,15 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <div class="modal" id="payModal"><div class="box">
  <button class="x" id="payClose" aria-label="ปิด">×</button>
  <h3 id="pTitle"></h3><div class="amt" id="pAmt"></div>
- <div class="qrwrap"><img id="pQR" alt="QR Code TrueMoney"></div>
- <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
-  <a class="btn ghost sm" id="pSaveQR" download="TrueMoney-QR.png">💾 บันทึกรูป QR</a>
-  <button class="btn ghost sm" id="pCopyLine" type="button" style="display:none">📋 คัดลอก LINE: <span id="pLineBtn"></span></button>
+ <p class="hint" id="payAutoHint" style="margin:8px 0 14px">รองรับ <b>PromptPay</b>, บัตรเครดิต/เดบิต, Apple Pay และ Google Pay · ชำระเสร็จปลดล็อกเข้าคลังทันทีอัตโนมัติ</p>
+ <a class="btn or" id="pStripe" target="_blank" rel="noopener" style="width:100%;padding:14px 18px;font-size:16px">💳 ชำระเงินผ่าน Stripe (PromptPay / บัตร)</a>
+ <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+  <button type="button" class="link-mut" id="toggleCode">มีรหัสปลดล็อกอยู่แล้ว? กรอกที่นี่</button>
+  <div id="codeWrap" style="display:none;margin-top:8px">
+   <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
+   <div class="msg" id="codeMsg"></div>
+  </div>
  </div>
- <div class="recv"><span id="recvLbl">บัญชีร้าน:</span> <b id="pName"></b><br><span id="scanLbl">บันทึกรูปแล้วเปิดแอป TrueMoney / ธนาคารเพื่อสแกนได้ทันที ยอดถูกกรอกให้แล้ว</span></div>
- <a class="btn ghost" id="pStripe" target="_blank" rel="noopener" style="display:none;width:100%;justify-content:center;margin:10px 0 4px">💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe</a>
- <ol class="how"><li id="how1">แนะนำ: กดจ่ายผ่าน <b>Stripe</b> ด้านบน เพื่อปลดล็อกอัตโนมัติทันที</li><li id="how2">หรือสแกน QR ยอด <b id="pAmt2"></b> บาท <span id="pLineWrap" style="display:none">แล้วส่งสลิปทาง LINE: <b id="pLine"></b></span></li><li id="how3">รับ <b>รหัสปลดล็อก</b> แล้วกรอกด้านล่าง</li></ol>
- <div class="code"><input id="codeIn" placeholder="รหัสปลดล็อก เช่น XXXX-XXXX-XXXX" autocomplete="off"><button class="btn or" id="codeGo">ปลดล็อก</button></div>
- <div class="msg" id="codeMsg"></div>
 </div></div>
 
 <div class="modal" id="readyModal"><div class="box">
@@ -179,9 +178,9 @@ const PRODUCTS=[
  {id:'neon-code',cat:'video',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
  {id:'night-terminal',cat:'video',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
  {id:'shop-promo',cat:'video',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
- {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"'},
- {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
- {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
+ {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=viral-quotes',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"'},
+ {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=sfx-capcut-pack',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
+ {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=lofi-loops',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
  {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:234,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX และกรอบ PNG ทั้งหมดในร้าน (6 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
@@ -355,8 +354,9 @@ function applyLang(){
  $('try').placeholder=T.tryPh;$('tryHint').textContent=T.tryHint;$('catH').textContent=T.catH;$('catSub').textContent=T.catSub;
  $('howH').textContent=T.howH;$('howSub').textContent=T.howSub;$('st1H').textContent=T.st1H;$('st1P').textContent=T.st1P;
  $('st2H').textContent=T.st2H;$('st2P').textContent=T.st2P;$('st3H').textContent=T.st3H;$('st3P').textContent=T.st3P;
- $('recvLbl').textContent=T.recvLbl;$('scanLbl').textContent=T.scanLbl;
  $('pStripe').textContent=T.stripeBtn;$('codeIn').placeholder=T.codePh;$('codeGo').textContent=T.codeGo;
+ $('payAutoHint').innerHTML=lang==='th'?'รองรับ <b>PromptPay</b>, บัตรเครดิต/เดบิต, Apple Pay และ Google Pay · ชำระเสร็จปลดล็อกเข้าคลังทันทีอัตโนมัติ':'Supports <b>PromptPay</b>, Card, Apple Pay &amp; Google Pay · Unlocks instantly after payment';
+ $('toggleCode').textContent=lang==='th'?'มีรหัสปลดล็อกอยู่แล้ว? กรอกที่นี่':'Have an unlock code? Enter it here';
  $('libH').textContent=T.libH;$('libSub').textContent=T.libSub;$('libFoot').textContent=T.libFoot;
  $('langBtn').textContent=lang==='th'?'EN / ไทย':'ไทย / EN';
  renderCatTabs();sync();
@@ -495,13 +495,10 @@ function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').leng
 
 /* ---------- PAYMENT ---------- */
 let payP=null;
-function openPay(p){payP=p;$('pTitle').textContent=p.name;$('pAmt').textContent='฿ '+p.price+'.00';$('pAmt2').textContent=p.price;
- $('pQR').src=SHOP.qr[p.price];$('pSaveQR').href=SHOP.qr[p.price];$('pSaveQR').download='TrueMoney-QR-'+p.price+'.png';
- $('pName').textContent=SHOP.recvName;
- if(SHOP.line){$('pLine').textContent=SHOP.line;$('pLineBtn').textContent=SHOP.line;$('pCopyLine').style.display='inline-flex';$('pLineWrap').style.display='inline';$('pCopyLine').onclick=async()=>{try{await navigator.clipboard.writeText(SHOP.line);toast(lang==='th'?'คัดลอก LINE ID: '+SHOP.line+' แล้ว ✓':'Copied LINE ID: '+SHOP.line+' ✓')}catch(e){}}}
- else{$('pCopyLine').style.display='none';$('pLineWrap').style.display='none'}
- const sp=$('pStripe');if(p.stripe){sp.href=p.stripe;sp.style.display='inline-flex'}else{sp.style.display='none'}
+function openPay(p){payP=p;$('pTitle').textContent=p.name;$('pAmt').textContent='฿ '+p.price+'.00';
+ $('pStripe').href=p.stripe||'#';$('codeWrap').style.display='none';
  $('codeIn').value='';$('codeMsg').textContent='';$('codeMsg').className='msg';$('payModal').classList.add('on')}
+$('toggleCode').onclick=()=>{const w=$('codeWrap');w.style.display=w.style.display==='none'?'block':'none'};
 $('payClose').onclick=()=>$('payModal').classList.remove('on');
 $('payModal').onclick=e=>{if(e.target.id==='payModal')$('payModal').classList.remove('on')};
 async function sha(s){const b=new TextEncoder().encode(s);const h=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}

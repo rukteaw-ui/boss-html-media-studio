@@ -88,11 +88,11 @@ function stripeGet(apiPath) {
 }
 
 function resolveProduct(session) {
-  const meta = session.metadata?.product_id;
-  if (meta && (meta === 'bundle' || PAID.includes(meta))) return meta;
   if (session.amount_total >= 9900) return 'bundle';
+  const ref = session.client_reference_id || session.metadata?.product_id || '';
+  if (ref && PAID.includes(ref) && session.amount_total >= 3900) return ref;
   const pl = session.payment_link || '';
-  for (const [k, v] of Object.entries(LINK_MAP)) if (pl.includes(k)) return v;
+  for (const [k, v] of Object.entries(LINK_MAP)) if (pl.includes(k) && v !== 'bundle') return v;
   return 'neon-code';
 }
 
