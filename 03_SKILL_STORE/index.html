@@ -79,10 +79,15 @@ ol.how{padding-left:20px;margin:12px 0;font-size:14px}
 .msg{font-size:13px;margin-top:6px;min-height:18px}.msg.err{color:#B91C1C}.msg.ok{color:#166534}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:.25s ease;padding:22px;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.18)}
 .drawer.on{transform:none}
-.lib{border:1.5px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;background:#FAF8F5}
+.lib{border:1.5px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;background:#FAF8F5;max-width:100%;overflow-wrap:anywhere}
 .lib h4{margin:0 0 10px;font-family:"Prompt",sans-serif}.lib .row{display:flex;gap:8px;flex-wrap:wrap}
-pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:12.5px/1.55 "JetBrains Mono","Noto Sans Thai",monospace;max-height:320px;overflow:auto;margin:10px 0 0}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;z-index:90;display:none;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:12.5px/1.55 "JetBrains Mono","Noto Sans Thai",monospace;max-height:320px;overflow:auto;margin:10px 0 0}
+.sample-box{background:#FAF7F2;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:100%}
+.sample-txt{font-size:13.5px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;flex:1;min-width:0}
+.backup-box{margin-top:14px;padding:12px;border:1.5px dashed var(--line);border-radius:14px;background:#FFFBF7;max-width:100%}
+.sec-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
+.link-mut{font-size:12.5px;color:var(--mut);text-decoration:underline;background:none;border:0;padding:4px 0;cursor:pointer;font-family:inherit}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;z-index:90;display:none;box-shadow:0 10px 28px rgba(0,0,0,.22);max-width:92vw;text-align:center}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.stagebox{order:-1}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#">Typer <i>Studio</i></a>
@@ -129,10 +134,31 @@ pre.doc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
  <div class="msg" id="codeMsg"></div>
 </div></div>
 
+<div class="modal" id="readyModal"><div class="box">
+ <button class="x" id="readyClose" aria-label="ปิด">×</button>
+ <div class="eyebrow" style="margin-bottom:8px" id="rBadge">พร้อมใช้งานทันที</div>
+ <h3 id="rTitle" style="margin-bottom:4px"></h3>
+ <div class="hint" id="rSub" style="margin-bottom:14px">กดคัดลอกคำสั่งด้านล่าง แล้ววางลงใน Gemini / Antigravity / Claude Code ได้เลย</div>
+ <button class="btn or" id="rCopy" style="width:100%;padding:14px 18px;font-size:16px">📋 คัดลอกคำสั่งพร้อมใช้ (1-Tap Copy)</button>
+ <div style="margin-top:16px">
+  <div style="font-size:13px;font-weight:700" id="rSampH">✨ ตัวอย่างข้อความพร้อมทดสอบ (กดคัดลอกไปลองได้เลย)</div>
+  <div id="rSamples"></div>
+ </div>
+ <div class="backup-box">
+  <div style="font-size:12.5px;color:var(--mut);margin-bottom:8px" id="rBackHint">ป้องกันคลังหายเมื่อล้างข้อมูลเบราว์เซอร์:</div>
+  <button class="btn ghost sm" id="rBackup" style="width:100%">🔐 บันทึกรหัสปลดล็อก &amp; ลิงก์กู้คืนสิทธิ์</button>
+ </div>
+ <div class="sec-links" id="rSec"></div>
+ <div id="rGuideWrap"></div>
+</div></div>
+
 <aside class="drawer" id="drawer"><button class="x" id="libClose" aria-label="ปิด">×</button>
  <h3 style="margin:0 0 4px" id="libH">📚 คลังของฉัน</h3><div class="hint" id="libSub">สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้</div>
  <div id="libList"></div>
- <div class="hint" id="libFoot" style="margin-top:14px">ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่</div>
+ <div class="backup-box">
+  <div class="hint" id="libFoot" style="margin-bottom:8px">ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย กดบันทึกหลักฐานเก็บไว้ใน LINE Keep หรือโน้ตได้เลย</div>
+  <button class="btn ghost sm" id="libBackup" style="width:100%">🔐 บันทึกรหัสปลดล็อก &amp; ลิงก์กู้คืนสิทธิ์</button>
+ </div>
 </aside>
 <div class="toast" id="toast"></div>
 
@@ -332,6 +358,110 @@ function applyLang(){
 }
 $('langBtn').onclick=()=>{lang=lang==='th'?'en':'th';localStorage.setItem('ts_lang',lang);applyLang()};
 
+const SAMPLES={
+ 'typewriter-starter':[
+  'ฉันจะไม่ลืมเธอ / ไม่ว่าเวลาจะผ่านไปนานแค่ไหน',
+  'I still wait for you / even when the night is quiet'
+ ],
+ 'lyric-lite':[
+  '너를 기다리고 있어 / 오늘 밤도 네 생각뿐이야',
+  'รอเธออยู่ตรงนี้ / ต่อให้เธอไม่กลับมาแล้วก็ตาม'
+ ],
+ 'neon-code':[
+  'const love = "ฉันจะรอเธอ"; / await forever();',
+  'let memory = "너를 기억해"; / return you;'
+ ],
+ 'night-terminal':[
+  '> status: คิดถึงเธอ 100% / > connection: stable',
+  '> mood: alone_at_2am / > replay: your_voice.mp3'
+ ],
+ 'shop-promo':[
+  'สินค้า: เสื้อยืดโอเวอร์ไซส์ / ราคา: 199 บาท / โปร: ส่งฟรีเฉพาะวันนี้ / ร้าน: @yourshop',
+  'Flash Sale ลด 50% เหลือ 99 บาท! กดตะกร้าหน้าคลิปเลย @yourshop'
+ ],
+ 'viral-quotes':[
+  'บางคนไม่ได้หายไปไหน / แค่ไปอยู่ในที่ที่เขาอยากอยู่',
+  'ไม่ต้องเก่งกว่าใคร / แค่เก่งกว่าตัวเองเมื่อวานก็พอ'
+ ],
+ 'sfx-capcut-pack':[
+  'ใช้ใน CapCut: วาง mechanical_key.wav ตรงจังหวะตัวอักษรขึ้น และ chime_ding.wav ตรงป้ายราคา',
+  'ใช้กับ AI: แนบเสียง mechanical_key.wav แล้วสั่งให้ซิงก์เสียงพิมพ์ทุกตัวอักษร'
+ ],
+ 'lofi-loops':[
+  'ใช้ใน CapCut: นำเข้า overlay_editorial.png วางเป็น Overlay บนคลิป 9:16 แล้วพิมพ์คำคมตรงกลาง',
+  'ใช้กับ AI: สร้างพื้นหลังฝนตก 9:16 แล้วซ้อนกรอบ overlay_neon_corners.png ด้านบน'
+ ]
+};
+function saveCode(c){try{const a=JSON.parse(localStorage.getItem('ts_codes')||'[]');if(!a.includes(c))a.push(c);localStorage.setItem('ts_codes',JSON.stringify(a))}catch(e){}}
+async function copyBackup(){
+ const o=owned().filter(x=>x!=='bundle');
+ const codes=(()=>{try{return JSON.parse(localStorage.getItem('ts_codes')||'[]')}catch(e){return[]}})();
+ const tok=localStorage.getItem('ts_token')||'';
+ const url=tok?location.origin+location.pathname+'?restore='+encodeURIComponent(tok):location.origin+location.pathname;
+ const names=o.map(id=>(PRODUCTS.find(x=>x.id===id)||{}).name||id).join(', ')||'-';
+ const txt=lang==='th'
+  ? `📌 หลักฐานสิทธิ์ Typer Studio\nเว็บ: ${location.origin}\nสกิลที่มี: ${names}\n${codes.length?'รหัสปลดล็อก: '+codes.join(', ')+'\n':''}ลิงก์กู้คืนสิทธิ์ (เปิดเมื่อล้างเครื่อง): ${url}`
+  : `📌 Typer Studio Backup\nSite: ${location.origin}\nOwned: ${names}\n${codes.length?'Codes: '+codes.join(', ')+'\n':''}Restore link: ${url}`;
+ try{await navigator.clipboard.writeText(txt);toast(lang==='th'?'บันทึกรหัสและลิงก์กู้คืนลงคลิปบอร์ดแล้ว ✓':'Backup & restore link copied ✓')}
+ catch(e){prompt(lang==='th'?'คัดลอกข้อความนี้เก็บไว้:':'Copy this backup:',txt)}
+}
+$('libBackup').onclick=copyBackup;$('rBackup').onclick=copyBackup;
+
+let readyP=null;
+function openReady(p){
+ readyP=p;const th=lang==='th';
+ $('rBadge').textContent=th?'พร้อมใช้งานทันที · Instant Ready':'Instant Mobile Ready';
+ $('rTitle').textContent=p.name;
+ $('rSub').textContent=th?'กดคัดลอกคำสั่งด้านล่าง แล้ววางลงใน Gemini / Antigravity / Claude Code ได้เลย':'Tap Copy below and paste directly into Gemini / Antigravity / Claude Code';
+ $('rCopy').textContent=th?'📋 คัดลอกคำสั่งพร้อมใช้ (1-Tap Copy)':'📋 Copy Ready Prompt (1-Tap Copy)';
+ $('rSampH').textContent=th?'✨ ตัวอย่างข้อความพร้อมทดสอบ (กดคัดลอกไปลองได้เลย)':'✨ Sample Inputs Ready to Test (1-Tap Copy)';
+ $('rBackHint').textContent=th?'ป้องกันคลังหายเมื่อล้างข้อมูลเบราว์เซอร์:':'Prevent losing your library when clearing browser data:';
+ $('rBackup').textContent=th?'🔐 บันทึกรหัสปลดล็อก & ลิงก์กู้คืนสิทธิ์':'🔐 Save Unlock Code & Restore Link';
+ $('rCopy').onclick=async()=>{
+  try{
+   const md=await getMd(p.id,'SKILL.md');
+   await navigator.clipboard.writeText(md);
+   toast(th?'คัดลอกคำสั่งเรียบร้อย วางใช้งานได้ทันที ✓':'Prompt copied — ready to paste ✓');
+  }catch(e){toast(th?'คัดลอกไม่ได้ ลองกดสำรองไฟล์ด้านล่าง':'Copy failed — use backup download below')}
+ };
+ const rs=$('rSamples');rs.innerHTML='';
+ (SAMPLES[p.id]||[]).forEach(s=>{
+  const box=document.createElement('div');box.className='sample-box';
+  const span=document.createElement('div');span.className='sample-txt';span.textContent=s;
+  const btn=document.createElement('button');btn.className='btn ghost sm';btn.textContent=th?'คัดลอกตัวอย่าง':'Copy';
+  btn.onclick=async()=>{try{await navigator.clipboard.writeText(s);toast(th?'คัดลอกตัวอย่างแล้ว ✓':'Sample copied ✓')}catch(e){}};
+  box.appendChild(span);box.appendChild(btn);rs.appendChild(box);
+ });
+ const sec=$('rSec');sec.innerHTML='';$('rGuideWrap').innerHTML='';
+ const tok=localStorage.getItem('ts_token')||'';
+ const nice=p.id.replace(/(^|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
+ const aZip=document.createElement('a');aZip.className='link-mut';aZip.textContent=th?'ดาวน์โหลดสำรอง (.zip)':'Backup download (.zip)';
+ aZip.href=tok?'/api/bundle/'+p.id+'.zip?token='+encodeURIComponent(tok):'/api/bundle/'+p.id+'.zip';
+ aZip.download='TyperStudio-'+nice+'.zip';sec.appendChild(aZip);
+ const gBtn=document.createElement('button');gBtn.className='link-mut';gBtn.textContent=th?'อ่านคู่มือ 3 ขั้น':'Read 3-step guide';
+ gBtn.onclick=async()=>{
+  const gw=$('rGuideWrap');if(gw.innerHTML){gw.innerHTML='';return}
+  try{const pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');gw.appendChild(pre)}catch(e){}
+ };
+ sec.appendChild(gBtn);
+ if(p.id==='sfx-capcut-pack'){
+  ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🔊 '+w;
+   aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
+ }else if(p.id==='lofi-loops'){
+  ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🖼 '+w;
+   aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
+ }
+ $('readyModal').classList.add('on');
+}
+$('readyClose').onclick=()=>$('readyModal').classList.remove('on');
+$('readyModal').onclick=e=>{if(e.target.id==='readyModal')$('readyModal').classList.remove('on')};
+
 function renderCards(){
  const c=$('cards');c.innerHTML='';const T=I18N[lang];
  PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat).forEach(p=>{
@@ -344,7 +474,7 @@ function renderCards(){
   const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
   b.textContent=has?T.owned:(p.tier==='free'?T.getFree:T.buy+' '+p.price+' '+T.thb);
-  b.onclick=()=>{if(has)openLib();else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast(p.name+' ✓');openLib()}else openPay(p)};
+  b.onclick=()=>{if(has){if(p.id==='bundle')openLib();else openReady(p)}else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast(p.name+' ✓');openReady(p)}else openPay(p)};
   acts.appendChild(b);
   if(p.id==='sfx-capcut-pack'){
    const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='🔊 '+(lang==='th'?'ฟังเสียง':'Play SFX');
@@ -379,8 +509,10 @@ $('codeGo').onclick=async()=>{
  if(!pid){m.textContent='รหัสไม่ถูกต้อง ตรวจตัวอักษรอีกครั้ง หรือทัก LINE: '+SHOP.line;m.className='msg err';return}
  if(payP&&pid!=='bundle'&&pid!==payP.id){m.textContent='รหัสนี้ใช้กับสินค้าอื่น ('+pid+') ไม่ใช่ '+payP.name;m.className='msg err';return}
  if(tok)localStorage.setItem('ts_token',tok);
+ saveCode(code);
  store.set([...owned(),...(pid==='bundle'?PAID.concat('bundle'):[pid])]);
- m.textContent='ปลดล็อกสำเร็จ ✓';m.className='msg ok';sync();setTimeout(()=>{$('payModal').classList.remove('on');openLib()},700)};
+ m.textContent='ปลดล็อกสำเร็จ ✓';m.className='msg ok';sync();
+ setTimeout(()=>{$('payModal').classList.remove('on');if(pid==='bundle')openLib();else{const pr=PRODUCTS.find(x=>x.id===pid);if(pr)openReady(pr);else openLib()}},600)};
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('codeGo').click()};
 
 /* ---------- LIBRARY ---------- */
@@ -396,27 +528,16 @@ function renderLib(){
  const tok=localStorage.getItem('ts_token')||'';
  items.forEach(p=>{
   const d=document.createElement('div');d.className='lib';d.innerHTML='<h4>'+p.name+' <span class="tag '+(p.tier==='free'?'free':'')+'">'+(p.tier==='free'?T.free:T.unlocked)+'</span></h4><div class="row"></div>';
-  const row=d.querySelector('.row');let pre=null;
-  const mk=(t,fn,cls)=>{const b=document.createElement('button');b.className='btn sm '+(cls||'');b.textContent=t;b.onclick=fn;row.appendChild(b)};
-  mk(T.copy,async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast(T.copy+' ✓')}catch(e){toast('Error — try Download')}},'or');
-  mk(T.guide,async()=>{if(pre){pre.remove();pre=null;return}try{pre=document.createElement('pre');pre.className='doc';pre.textContent=await getMd(p.id,'README_GUIDE.md');d.appendChild(pre)}catch(e){pre=null;toast('Load error')}},'ghost');
-  const nice=p.id.replace(/(^|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
-  const a=document.createElement('a');a.className='btn sm ghost';a.textContent=T.dl+' (.zip)';
+  const row=d.querySelector('.row');
+  const openBtn=document.createElement('button');openBtn.className='btn or sm';openBtn.textContent=lang==='th'?'⚡ ใช้งานทันที':'⚡ Open Ready';
+  openBtn.onclick=()=>{ $('drawer').classList.remove('on'); openReady(p); };
+  row.appendChild(openBtn);
+  const copyBtn=document.createElement('button');copyBtn.className='btn ghost sm';copyBtn.textContent=T.copy;
+  copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(await getMd(p.id,'SKILL.md'));toast(lang==='th'?'คัดลอกคำสั่งเรียบร้อย วางใช้งานได้ทันที ✓':'Prompt copied — ready to paste ✓')}catch(e){toast('Error')}};
+  row.appendChild(copyBtn);
+  const a=document.createElement('a');a.className='link-mut';a.style.marginLeft='4px';a.textContent=T.dl+' (.zip)';
   a.href=tok?'/api/bundle/'+p.id+'.zip?token='+encodeURIComponent(tok):'/api/bundle/'+p.id+'.zip';
-  a.download='TyperStudio-'+nice+'.zip';row.appendChild(a);
-  if(p.id==='sfx-capcut-pack'){
-   ['mechanical_key.wav','soft_pop.wav','whoosh_transition.wav','chime_ding.wav'].forEach(w=>{
-    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🔊 '+w.replace('.wav','').replace(/_/g,' ');
-    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
-    aw.download='TyperStudio-'+w;row.appendChild(aw);
-   });
-  }else if(p.id==='lofi-loops'){
-   ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
-    const aw=document.createElement('a');aw.className='btn sm ghost';aw.textContent='🖼 '+w.replace('.png','').replace(/_/g,' ');
-    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
-    aw.download='TyperStudio-'+w;row.appendChild(aw);
-   });
-  }
+  a.download='TyperStudio-'+p.id+'.zip';row.appendChild(a);
   L.appendChild(d)})}
 $('ftLine').textContent=SHOP.line;applyLang();
 const qp=new URLSearchParams(location.search);
@@ -426,15 +547,24 @@ if(sid){
   if(d&&d.ok){
    if(d.token)localStorage.setItem('ts_token',d.token);
    store.set([...owned(),...d.unlocked]);
-   sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');openLib();
+   sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');
+   const first=PRODUCTS.find(x=>x.id===d.unlocked[0]);
+   if(d.unlocked.length===1&&first)openReady(first);else openLib();
    history.replaceState(null,'',location.pathname);
   }else{toast('กำลังรอการยืนยันจาก Stripe กรุณารีเฟรชอีกครั้ง')}
  }).catch(()=>toast('เชื่อมต่อระบบตรวจสอบไม่ได้'));
 }
+const rt=qp.get('restore');
+if(rt){
+ fetch('/api/restore?token='+encodeURIComponent(rt)).then(r=>r.json()).then(d=>{
+  if(d&&d.ok){localStorage.setItem('ts_token',rt);store.set([...owned(),...d.unlocked]);sync();toast('กู้คืนสิทธิ์สำเร็จ ✓');openLib();history.replaceState(null,'',location.pathname)}
+ }).catch(()=>{});
+}
 const u=qp.get('unlock');
 if(u&&(u==='bundle'||PAID.includes(u))){
  store.set([...owned(),...(u==='bundle'?PAID.concat('bundle'):[u])]);
- sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');openLib();
+ sync();toast('ชำระเงินสำเร็จ · ปลดล็อกสกิลเข้าคลังแล้ว ✓');
+ const first=PRODUCTS.find(x=>x.id===u);if(first&&u!=='bundle')openReady(first);else openLib();
  history.replaceState(null,'',location.pathname);
 }
 </script></body></html>

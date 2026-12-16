@@ -145,6 +145,13 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, pid, unlocked, token: signToken(unlocked) });
   }
 
+  // 1c. Restore library from signed backup token
+  if (req.method === 'GET' && url.pathname === '/api/restore') {
+    const allowed = verifyToken(url.searchParams.get('token') || '');
+    if (!allowed) return sendJson(res, 403, { error: 'invalid or expired token' });
+    return sendJson(res, 200, { ok: true, unlocked: allowed });
+  }
+
   // 2. Verify Checkout Session on Redirect
   if (req.method === 'GET' && url.pathname === '/api/verify') {
     const sid = url.searchParams.get('session_id') || '';
