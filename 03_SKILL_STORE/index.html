@@ -373,7 +373,7 @@ async function getMd(id,f){
  const url=tok?'/api/skill/'+id+'/'+f+'?token='+encodeURIComponent(tok):'skills_pack/'+id+'/'+f;
  const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
 function renderLib(){
- const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&p.id!=='sfx-capcut-pack'&&o.includes(p.id));const T=I18N[lang];
+ const L=$('libList');L.innerHTML='';const o=owned();const items=PRODUCTS.filter(p=>p.id!=='bundle'&&o.includes(p.id));const T=I18N[lang];
  if(!items.length){L.innerHTML='<p class="hint" style="margin-top:18px">'+T.libEmpty+'</p>';return}
  const tok=localStorage.getItem('ts_token')||'';
  items.forEach(p=>{
