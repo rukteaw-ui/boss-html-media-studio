@@ -119,15 +119,14 @@ pre.doc{white-space:pre-wrap;background:#FAF8F5;border:1px solid var(--line);bor
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:'wiphas',recvName:'วิภาส อ่อนน้อม',recvAcc:'06*-***-5055',
   qr:{39:'assets/payment/qr-39.png',99:'assets/payment/qr-99.png'}};
-const PAID=['neon-code','warm-cassette','night-terminal','shop-promo'];
+const PAID=['neon-code','night-terminal','shop-promo'];
 const PRODUCTS=[
  {id:'typewriter-starter',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("hello")|'},
  {id:'lyric-lite',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'ท่อนฮุคของคุณ'},
  {id:'neon-code',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "..."'},
- {id:'warm-cassette',name:'Warm Cassette',tier:'paid',price:39,stripe:'',desc:'โทนเทปคาสเซ็ตครีม-ส้ม ตัวพิมพ์ดีดมีเกรน',th:'background:#F6EFE4;color:#2A1D14',demo:'♪ side A'},
- {id:'night-terminal',name:'Night Terminal',tier:'paid',price:39,stripe:'',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ',th:'background:#020A08;color:#22D3EE',demo:'> status: online'},
- {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale.start()'},
- {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:156,stripe:'',desc:'ปลดล็อกสกิลเสียเงินทั้ง 4 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all.skills()'}
+ {id:'night-terminal',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: online'},
+ {id:'shop-promo',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale.start()'},
+ {id:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:117,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิลเสียเงินทั้ง 3 ตัว + สกิลใหม่ที่เพิ่มในอนาคตตามที่ร้านแจ้ง',th:'background:#EA580C;color:#fff',demo:'all.skills()'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
