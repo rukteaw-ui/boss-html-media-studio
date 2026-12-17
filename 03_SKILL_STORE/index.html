@@ -170,7 +170,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:''};
-const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel'];
 const PRODUCTS=[
  {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
  {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
@@ -180,7 +180,8 @@ const PRODUCTS=[
  {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=viral-quotes',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"'},
  {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=sfx-capcut-pack',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
  {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=lofi-loops',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
- {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:234,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX และกรอบ PNG ทั้งหมดในร้าน (6 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'capybara-pastel',cat:'assets',name:'Capybara Pastel Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capybara-pastel',desc:'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FCE7F3,#FFEDD5);color:#9D174D',demo:'🦫 Capybara 9:16 PNG'},
+ {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:273,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX และกรอบ/สติกเกอร์ PNG ทั้งหมดในร้าน (7 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -206,7 +207,8 @@ const CARD_LOOP={
  'viral-quotes':['"너만 생각해"','"แค่เธอทักมา"','"君だけ"','"just you"'],
  'sfx-capcut-pack':['🔊 ASMR Click','🔊 Soft Pop','🔊 Whoosh','🔊 CapCut 9:16'],
  'lofi-loops':['🖼 Editorial PNG','🖼 Neon Corners','🌧 Lo-fi Loop','✨ 1080×1920'],
- 'bundle':['all("사랑해")','all("ครบ 6 ตัว")','all("全テーマ")','all("6-in-1")']
+ 'capybara-pastel':['🦫 Capybara 9:16','🩷 Pastel Frame','🧋 Boba Sticker','✨ 4 PNG Stickers'],
+ 'bundle':['all("사랑해")','all("ครบ 7 ตัว")','all("全テーマ")','all("7-in-1")']
 };
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
 function fit(text,font,maxW,start){let s=start;g.font=font(s);while(g.measureText(text).width>maxW&&s>20){s-=2;g.font=font(s)}return s}
@@ -289,7 +291,8 @@ const I18N={
    'viral-quotes':'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',
    'sfx-capcut-pack':'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',
    'lofi-loops':'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',
-   'bundle':'ปลดล็อกสกิล เสียง SFX และกรอบ PNG ทั้งหมดในร้าน (6 ตัว) คุ้มที่สุด'
+   'capybara-pastel':'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',
+   'bundle':'ปลดล็อกสกิล เสียง SFX และกรอบ/สติกเกอร์ PNG ทั้งหมดในร้าน (7 ตัว) คุ้มที่สุด'
   },
   cats:[['all','ทั้งหมด'],['free','🎁 ฟรี'],['video','🎬 สกิลทำคลิป'],['assets','🔊 เสียง & กราฟิก'],['bundle','⭐ เหมาทั้งร้าน']]
  },
@@ -317,7 +320,8 @@ const I18N={
    'viral-quotes':'Viral 9:16 quote & story clip skill for TikTok/IG Stories',
    'sfx-capcut-pack':'Royalty-free ASMR keyboard, pop, whoosh & chime (.wav) + CapCut 9:16 recipe',
    'lofi-loops':'Transparent 1080×1920 PNG overlays for CapCut + lo-fi loop skill',
-   'bundle':'Unlock all 6 paid skills, SFX packs & PNG overlays'
+   'capybara-pastel':'Transparent 9:16 kawaii pastel frame + 4 chill capybara PNG stickers (royalty-free)',
+   'bundle':'Unlock all 7 paid skills, SFX packs & PNG overlays'
   },
   cats:[['all','All'],['free','🎁 Free'],['video','🎬 Video Skills'],['assets','🔊 SFX & Assets'],['bundle','⭐ Bundle']]
  }
@@ -392,6 +396,10 @@ const SAMPLES={
  'lofi-loops':[
   'ใช้ใน CapCut: นำเข้า overlay_editorial.png วางเป็น Overlay บนคลิป 9:16 แล้วพิมพ์คำคมตรงกลาง',
   'ใช้กับ AI: สร้างพื้นหลังฝนตก 9:16 แล้วซ้อนกรอบ overlay_neon_corners.png ด้านบน'
+ ],
+ 'capybara-pastel':[
+  'ใช้ใน CapCut: วาง capybara_frame_916.png ทับคลิป 9:16 (ตรงกลางโปร่งใส!) แล้วแปะ sticker_boba.png มุมจอ',
+  'ใช้กับ AI: ทำคลิปคำคมพาสเทล 9:16 แล้วซ้อนกรอบ capybara_frame_916.png ด้านบน'
  ]
 };
 function saveCode(c){try{const a=JSON.parse(localStorage.getItem('ts_codes')||'[]');if(!a.includes(c))a.push(c);localStorage.setItem('ts_codes',JSON.stringify(a))}catch(e){}}
@@ -455,6 +463,12 @@ function openReady(p){
  }else if(p.id==='lofi-loops'){
   ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
    const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🖼 '+w;
+   aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
+ }else if(p.id==='capybara-pastel'){
+  ['capybara_frame_916.png','sticker_wave.png','sticker_laptop.png','sticker_boba.png','sticker_thumbsup.png'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🦫 '+w;
    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
    aw.download='TyperStudio-'+w;sec.appendChild(aw);
   });
