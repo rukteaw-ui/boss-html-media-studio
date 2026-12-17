@@ -177,7 +177,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:''};
-const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper'];
 const PRODUCTS=[
  {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
  {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
@@ -189,7 +189,9 @@ const PRODUCTS=[
  {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=sfx-capcut-pack',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
  {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=lofi-loops',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
  {id:'capybara-pastel',cat:'assets',name:'Capybara Pastel Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capybara-pastel',desc:'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FCE7F3,#FFEDD5);color:#9D174D',demo:'🦫 Capybara 9:16 PNG'},
- {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:273,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX และกรอบ/สติกเกอร์ PNG ทั้งหมดในร้าน (7 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'capy-study-goodnotes',cat:'assets',name:'Capy Study Club (GoodNotes)',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-study-goodnotes',desc:'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',th:'background:linear-gradient(135deg,#ECFDF5,#FEF3C7);color:#065F46',demo:'📓 GoodNotes PNGs'},
+ {id:'capy-wallpaper',cat:'assets',name:'Capybara Cloud Wallpaper',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-wallpaper',desc:'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',th:'background:linear-gradient(135deg,#F3E8FF,#FCE7F3);color:#6B21A8',demo:'📱 9:16 Wallpaper'},
+ {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:351,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ และกรอบทั้งหมด (9 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -302,7 +304,9 @@ const I18N={
    'sfx-capcut-pack':'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',
    'lofi-loops':'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',
    'capybara-pastel':'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',
-   'bundle':'ปลดล็อกสกิล เสียง SFX และกรอบ/สติกเกอร์ PNG ทั้งหมดในร้าน (7 ตัว) คุ้มที่สุด'
+   'capy-study-goodnotes':'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',
+   'capy-wallpaper':'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',
+   'bundle':'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ และกรอบทั้งหมด (9 ตัว) คุ้มที่สุด'
   },
   cats:[['all','ทั้งหมด'],['free','🎁 ฟรี'],['video','🎬 สกิลทำคลิป'],['assets','🔊 เสียง & กราฟิก'],['bundle','⭐ เหมาทั้งร้าน']]
  },
@@ -332,7 +336,9 @@ const I18N={
    'sfx-capcut-pack':'Royalty-free ASMR keyboard, pop, whoosh & chime (.wav) + CapCut 9:16 recipe',
    'lofi-loops':'Transparent 1080×1920 PNG overlays for CapCut + lo-fi loop skill',
    'capybara-pastel':'Transparent 9:16 kawaii pastel frame + 4 chill capybara PNG stickers (royalty-free)',
-   'bundle':'Unlock all 7 paid skills, SFX packs & PNG overlays'
+   'capy-study-goodnotes':'5 transparent PNG stickers for GoodNotes / iPad planners (TO DO, Study Desk, DONE!, Tracker)',
+   'capy-wallpaper':'Full HD 9:16 pastel capybara mobile lockscreen wallpaper with clean top clock space',
+   'bundle':'Unlock all 9 paid skills, SFX packs, GoodNotes stickers & wallpapers'
   },
   cats:[['all','All'],['free','🎁 Free'],['video','🎬 Video Skills'],['assets','🔊 SFX & Assets'],['bundle','⭐ Bundle']]
  }
@@ -415,6 +421,14 @@ const SAMPLES={
  'capybara-pastel':[
   'ใช้ใน CapCut: วาง capybara_frame_916.png ทับคลิป 9:16 (ตรงกลางโปร่งใส!) แล้วแปะ sticker_boba.png มุมจอ',
   'ใช้กับ AI: ทำคลิปคำคมพาสเทล 9:16 แล้วซ้อนกรอบ capybara_frame_916.png ด้านบน'
+ ],
+ 'capy-study-goodnotes':[
+  'ใช้ใน GoodNotes / iPad: แตกไฟล์ .zip แล้วลาก study_todo.png กับ study_tracker.png วางในหน้าสรุปเรียนได้เลย',
+  'ใช้กับ AI: จัดหน้าตารางเรียนหรือเช็กลิสต์น่ารักๆ โดยแปะสติกเกอร์ Capy Study Club'
+ ],
+ 'capy-wallpaper':[
+  'ใช้บนมือถือ: ดาวน์โหลด capybara_cloud_916.png แล้วตั้งเป็น Lock Screen ได้เลย',
+  'ใช้กับ AI: เพิ่มคำคมหรือตารางเรียนไว้ด้านบนของ capybara_cloud_916.png โดยไม่บังน้องคาปิบาร่า'
  ]
 };
 function saveCode(c){try{const a=JSON.parse(localStorage.getItem('ts_codes')||'[]');if(!a.includes(c))a.push(c);localStorage.setItem('ts_codes',JSON.stringify(a))}catch(e){}}
@@ -493,6 +507,16 @@ function openReady(p){
    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
    aw.download='TyperStudio-'+w;sec.appendChild(aw);
   });
+ }else if(p.id==='capy-study-goodnotes'){
+  ['study_banner.png','study_todo.png','study_desk.png','study_done.png','study_tracker.png'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='📓 '+w;
+   aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
+ }else if(p.id==='capy-wallpaper'){
+  const aw=document.createElement('a');aw.className='link-mut';aw.textContent='📱 capybara_cloud_916.png';
+  aw.href=tok?'/api/skill/'+p.id+'/capybara_cloud_916.png?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/capybara_cloud_916.png';
+  aw.download='TyperStudio-capybara_cloud_916.png';sec.appendChild(aw);
  }
  $('readyModal').classList.add('on');
 }
@@ -519,6 +543,16 @@ function renderCards(){
    thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
     +'<img class="capy-frame-mini" src="assets/previews/capy-frame.png" alt="Free Frame">'
     +'<img class="capy-walk capy-patrol" src="assets/previews/capy-wave.png" alt="Walking Capybara">'
+    +'</div>';
+  }else if(p.id==='capy-study-goodnotes'){
+   thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +'<img class="capy-walk" src="assets/previews/capy-study.png" alt="Study Club">'
+    +'<img class="capy-walk" style="animation-delay:.3s" src="assets/previews/capy-laptop.png" alt="Study Laptop">'
+    +'</div>';
+  }else if(p.id==='capy-wallpaper'){
+   thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +'<img class="capy-frame-mini" src="assets/previews/capy-wall.png" alt="Wallpaper 9:16">'
+    +'<img class="capy-walk" src="assets/previews/capy-boba.png" alt="Boba">'
     +'</div>';
   }
   d.innerHTML=thumbHtml+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+

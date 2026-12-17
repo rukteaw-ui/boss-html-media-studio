@@ -5,7 +5,7 @@ Products: neon-code warm-cassette night-terminal shop-promo bundle
 The plaintext code is printed once and logged in tools/issued_codes.txt (git-ignored).
 Only the SHA-256 hash is written to codes.js, so the codes are not readable from the website."""
 import sys, os, re, json, hashlib, secrets, datetime
-PRODUCTS = ['neon-code','warm-cassette','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','bundle']
+PRODUCTS = ['neon-code','warm-cassette','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper','bundle']
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 cjs = os.path.join(root, 'codes.js')
 if len(sys.argv) < 2 or sys.argv[1] not in PRODUCTS:
