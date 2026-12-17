@@ -129,7 +129,15 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <div class="step"><b>02</b><h3 id="st2H">วาง SKILL.md</h3><p id="st2P">เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ</p></div>
 <div class="step"><b>03</b><h3 id="st3H">ได้วิดีโอ MP4</h3><p id="st3P">AI สร้างคลิป 9:16 ให้ พร้อมอัปโหลด TikTok / Reels</p></div></div></section>
 </main>
-<footer><div class="wrap" id="ftTxt">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัลพร้อมใช้งานทันที <span id="ftLineWrap" style="display:none">· ติดต่อ LINE: <b id="ftLine"></b></span></div></footer>
+<footer><div class="wrap" id="ftTxt">ใช้เฉพาะเพลงและเนื้อหาที่คุณมีสิทธิ์ใช้งาน ผู้ซื้อรับผิดชอบลิขสิทธิ์เนื้อหาของตนเอง · สินค้าเป็นไฟล์ดิจิทัลพร้อมใช้งานทันที · <button type="button" class="link-mut" id="openRefund" style="font-size:inherit">นโยบายการคืนเงิน</button><span id="ftLineWrap" style="display:none"> · ติดต่อ LINE: <b id="ftLine"></b></span></div></footer>
+
+<div class="modal" id="refundModal"><div class="box">
+ <button class="x" id="refundClose" aria-label="ปิด">×</button>
+ <div class="eyebrow" style="margin-bottom:8px" id="rfBadge">TYPER STUDIO / LEGAL</div>
+ <h3 id="rfTitle" style="margin-bottom:6px">นโยบายการคืนเงิน (Refund Policy)</h3>
+ <div class="hint" id="rfDate" style="margin-bottom:14px">อัปเดตล่าสุด: 17 ธันวาคม 2569</div>
+ <div id="rfBody" style="font-size:13.5px;line-height:1.65;color:var(--ink)"></div>
+</div></div>
 
 <div class="modal" id="payModal"><div class="box">
  <button class="x" id="payClose" aria-label="ปิด">×</button>
@@ -644,6 +652,28 @@ function renderLib(){
   a.href=tok?'/api/bundle/'+p.id+'.zip?token='+encodeURIComponent(tok):'/api/bundle/'+p.id+'.zip';
   a.download='TyperStudio-'+p.id+'.zip';row.appendChild(a);
   L.appendChild(d)})}
+function openRefundModal(){
+ const th=lang==='th';
+ $('rfTitle').textContent=th?'นโยบายการคืนเงิน (Refund Policy)':'Refund Policy';
+ $('rfDate').textContent=th?'อัปเดตล่าสุด: 17 ธันวาคม 2569 — Typer Studio':'Last updated: Dec 17, 2026 — Typer Studio';
+ $('rfBody').innerHTML=th
+  ? '<p><b>1. ลักษณะของสินค้าดิจิทัล</b><br>สินค้าบน Typer Studio เป็นสินค้าดิจิทัล (AI Skill, Prompt, ไฟล์เสียง และกราฟิกดาวน์โหลด) ซึ่งส่งมอบและเปิดสิทธิ์เข้าถึงให้ทันทีหลังชำระเงินสำเร็จ</p>'
+   +'<p><b>2. หลักเกณฑ์ทั่วไป</b><br>เนื่องจากสินค้าเป็นไฟล์ดิจิทัลที่สามารถดาวน์โหลดและใช้งานได้ทันที โดยทั่วไปไม่สามารถคืนเงินได้หลังจากมีการดาวน์โหลดหรือเข้าถึงไฟล์แล้ว</p>'
+   +'<p><b>3. กรณีที่สามารถขอคืนเงินได้</b><br>• ถูกเรียกเก็บเงินซ้ำสำหรับคำสั่งซื้อเดียวกัน<br>• ชำระเงินแล้วแต่ไม่ได้รับสิทธิ์หรือไม่สามารถเข้าถึงไฟล์ได้ และระบบไม่สามารถแก้ไขให้ใช้งานได้<br>• ไฟล์ที่ได้รับเสียหายหรือไม่สมบูรณ์ และไม่สามารถจัดส่งไฟล์ทดแทนที่ใช้งานได้</p>'
+   +'<p><b>4. วิธีแจ้งขอคืนเงิน</b><br>กรุณาแจ้งขอคืนเงินภายใน 7 วันนับจากวันที่ชำระเงิน โดยตอบกลับอีเมลใบเสร็จ Stripe ของคำสั่งซื้อนั้น พร้อมระบุอีเมลที่ใช้สั่งซื้อและหลักฐานการชำระเงิน (ตอบกลับภายใน 1–2 วันทำการ)</p>'
+   +'<p><b>5. ระยะเวลาและช่องทางการคืนเงิน</b><br>เมื่อคำขอได้รับการอนุมัติ ระบบจะคืนเงินผ่านช่องทางชำระเงินเดิมของคุณภายในประมาณ 5–10 วันทำการ (ขึ้นอยู่กับธนาคารหรือผู้ให้บริการบัตร)</p>'
+   +'<p style="margin-bottom:0"><b>6. สินค้าฟรี</b><br>สกิลและไฟล์ตัวอย่างที่เปิดให้ดาวน์โหลดฟรีไม่มีการเรียกเก็บเงิน จึงไม่อยู่ภายใต้ขอบเขตของนโยบายการคืนเงินนี้</p>'
+  : '<p><b>1. Digital Products</b><br>All items on Typer Studio are digital products (AI Skills, Prompts, WAV audio, and PNG assets) delivered immediately upon payment.</p>'
+   +'<p><b>2. General Rule</b><br>Because digital files can be accessed and downloaded immediately, all sales are generally final once accessed or downloaded.</p>'
+   +'<p><b>3. Eligible Refund Cases</b><br>• Duplicate charge for the same order<br>• Payment succeeded but access/files were not delivered and cannot be resolved<br>• Delivered files are corrupted/incomplete and cannot be replaced</p>'
+   +'<p><b>4. How to Request</b><br>Contact us within 7 days of purchase by replying to your Stripe receipt email with your order email and payment proof (response within 1–2 business days).</p>'
+   +'<p><b>5. Processing Time</b><br>Approved refunds are returned to your original payment method within 5–10 business days depending on your bank or card issuer.</p>'
+   +'<p style="margin-bottom:0"><b>6. Free Items</b><br>Free starter skills and trial packs carry no charge and are outside this refund policy.</p>';
+ $('refundModal').classList.add('on');
+}
+$('openRefund').onclick=openRefundModal;
+$('refundClose').onclick=()=>$('refundModal').classList.remove('on');
+$('refundModal').onclick=e=>{if(e.target.id==='refundModal')$('refundModal').classList.remove('on')};
 if(SHOP.line){$('ftLine').textContent=SHOP.line;$('ftLineWrap').style.display='inline';}applyLang();
 const qp=new URLSearchParams(location.search);
 const sid=qp.get('session_id');
