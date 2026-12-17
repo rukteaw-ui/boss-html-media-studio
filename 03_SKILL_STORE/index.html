@@ -177,7 +177,7 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:''};
-const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper','capy-affirmation-cards'];
 const PRODUCTS=[
  {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
  {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
@@ -191,7 +191,8 @@ const PRODUCTS=[
  {id:'capybara-pastel',cat:'assets',name:'Capybara Pastel Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capybara-pastel',desc:'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FCE7F3,#FFEDD5);color:#9D174D',demo:'🦫 Capybara 9:16 PNG'},
  {id:'capy-study-goodnotes',cat:'assets',name:'Capy Study Club (GoodNotes)',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-study-goodnotes',desc:'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',th:'background:linear-gradient(135deg,#ECFDF5,#FEF3C7);color:#065F46',demo:'📓 GoodNotes PNGs'},
  {id:'capy-wallpaper',cat:'assets',name:'Capybara Cloud Wallpaper',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-wallpaper',desc:'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',th:'background:linear-gradient(135deg,#F3E8FF,#FCE7F3);color:#6B21A8',demo:'📱 9:16 Wallpaper'},
- {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:351,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ และกรอบทั้งหมด (9 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'capy-affirmation-cards',cat:'assets',name:'Capybara Mood & Story Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-affirmation-cards',desc:'การ์ดคำคมพลังบวก 4 แบบ + กรอบสตอรี่ 9:16 DAILY MOOD เจาะช่องโปร่งใส (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FEF3C7,#DCFCE7);color:#166534',demo:'🍊 Daily Mood PNGs'},
+ {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:390,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (10 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -219,7 +220,8 @@ const CARD_LOOP={
  'sfx-capcut-pack':['🔊 ASMR Click','🔊 Soft Pop','🔊 Whoosh','🔊 CapCut 9:16'],
  'lofi-loops':['🖼 Editorial PNG','🖼 Neon Corners','🌧 Lo-fi Loop','✨ 1080×1920'],
  'capybara-pastel':['🦫 Capybara 9:16','🩷 Pastel Frame','🧋 Boba Sticker','✨ 4 PNG Stickers'],
- 'bundle':['all("사랑해")','all("ครบ 7 ตัว")','all("全テーマ")','all("7-in-1")']
+ 'capy-affirmation-cards':['🍊 Mood Cards','✨ Story 9:16','🍵 Chill Mode','👍 Good Vibes'],
+ 'bundle':['all("사랑해")','all("ครบ 10 ตัว")','all("全テーマ")','all("10-in-1")']
 };
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
 function fit(text,font,maxW,start){let s=start;g.font=font(s);while(g.measureText(text).width>maxW&&s>20){s-=2;g.font=font(s)}return s}
@@ -306,7 +308,8 @@ const I18N={
    'capybara-pastel':'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',
    'capy-study-goodnotes':'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',
    'capy-wallpaper':'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',
-   'bundle':'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ และกรอบทั้งหมด (9 ตัว) คุ้มที่สุด'
+   'capy-affirmation-cards':'การ์ดคำคมพลังบวก 4 แบบ + กรอบสตอรี่ 9:16 DAILY MOOD เจาะช่องโปร่งใส (.png ไร้ลิขสิทธิ์)',
+   'bundle':'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (10 ตัว) คุ้มที่สุด'
   },
   cats:[['all','ทั้งหมด'],['free','🎁 ฟรี'],['video','🎬 สกิลทำคลิป'],['assets','🔊 เสียง & กราฟิก'],['bundle','⭐ เหมาทั้งร้าน']]
  },
@@ -338,7 +341,8 @@ const I18N={
    'capybara-pastel':'Transparent 9:16 kawaii pastel frame + 4 chill capybara PNG stickers (royalty-free)',
    'capy-study-goodnotes':'5 transparent PNG stickers for GoodNotes / iPad planners (TO DO, Study Desk, DONE!, Tracker)',
    'capy-wallpaper':'Full HD 9:16 pastel capybara mobile lockscreen wallpaper with clean top clock space',
-   'bundle':'Unlock all 9 paid skills, SFX packs, GoodNotes stickers & wallpapers'
+   'capy-affirmation-cards':'4 transparent pastel Capybara mood cards + 9:16 DAILY MOOD story overlay PNG (royalty-free)',
+   'bundle':'Unlock all 10 paid skills, SFX packs, GoodNotes stickers, mood cards & wallpapers'
   },
   cats:[['all','All'],['free','🎁 Free'],['video','🎬 Video Skills'],['assets','🔊 SFX & Assets'],['bundle','⭐ Bundle']]
  }
@@ -429,6 +433,10 @@ const SAMPLES={
  'capy-wallpaper':[
   'ใช้บนมือถือ: ดาวน์โหลด capybara_cloud_916.png แล้วตั้งเป็น Lock Screen ได้เลย',
   'ใช้กับ AI: เพิ่มคำคมหรือตารางเรียนไว้ด้านบนของ capybara_cloud_916.png โดยไม่บังน้องคาปิบาร่า'
+ ],
+ 'capy-affirmation-cards':[
+  'ใช้ใน IG Story / CapCut: วาง story_widget_daily_mood_916.png ทับคลิป 9:16 แล้วแปะการ์ดอารมณ์ที่มุมจอ',
+  'ใช้กับ AI: คัดลอก SKILL.md แล้วพิมพ์คำคมฮีลใจที่อยากได้ ให้ AI สร้างการ์ดสไตล์คาปิบาร่าใหม่ให้ทันที'
  ]
 };
 function saveCode(c){try{const a=JSON.parse(localStorage.getItem('ts_codes')||'[]');if(!a.includes(c))a.push(c);localStorage.setItem('ts_codes',JSON.stringify(a))}catch(e){}}
@@ -517,6 +525,12 @@ function openReady(p){
   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='📱 capybara_cloud_916.png';
   aw.href=tok?'/api/skill/'+p.id+'/capybara_cloud_916.png?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/capybara_cloud_916.png';
   aw.download='TyperStudio-capybara_cloud_916.png';sec.appendChild(aw);
+ }else if(p.id==='capy-affirmation-cards'){
+  ['story_widget_daily_mood_916.png','mood_card_1_chill_mode.png','mood_card_2_you_got_this.png','mood_card_3_rest_day.png','mood_card_4_good_vibes.png'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🍊 '+w;
+   aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
  }
  $('readyModal').classList.add('on');
 }
@@ -553,6 +567,11 @@ function renderCards(){
    thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
     +'<img class="capy-frame-mini" src="assets/previews/capy-wall.png" alt="Wallpaper 9:16">'
     +'<img class="capy-walk" src="assets/previews/capy-boba.png" alt="Boba">'
+    +'</div>';
+  }else if(p.id==='capy-affirmation-cards'){
+   thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +'<img class="capy-frame-mini" src="assets/previews/capy_affirmation_preview.png" alt="Mood Cards Preview">'
+    +'<img class="capy-walk" src="assets/previews/capy-wave.png" alt="Capybara">'
     +'</div>';
   }
   d.innerHTML=thumbHtml+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+
