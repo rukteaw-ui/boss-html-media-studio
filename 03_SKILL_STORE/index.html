@@ -57,6 +57,13 @@ h2{font-size:30px;font-weight:800;margin:0 0 6px;letter-spacing:-.6px}
 .card.bundle{border-color:var(--ac);background:linear-gradient(155deg,#FFF9F4,#FFEDE0);box-shadow:0 14px 32px rgba(234,88,12,.12)}
 .thumb{height:106px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 14.5px "JetBrains Mono","Noto Sans Thai",monospace;padding:10px;text-align:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .thumb::after{content:"";display:inline-block;width:7px;height:1.15em;background:currentColor;margin-left:5px;opacity:.85;animation:blink 1s steps(1) infinite;vertical-align:middle}
+.thumb.imgprev::after{display:none}
+.thumb.imgprev{gap:6px;padding:8px 12px}
+.capy-walk{height:78px;width:auto;object-fit:contain;animation:capyBob .7s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.capy-patrol{animation:capyWalk 5s ease-in-out infinite alternate,capyBob .55s ease-in-out infinite alternate}
+.capy-frame-mini{height:88px;width:auto;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+@keyframes capyBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+@keyframes capyWalk{0%{transform:translateX(-18px)}100%{transform:translateX(18px)}}
 @keyframes blink{50%{opacity:0}}
 .tag{display:inline-block;font:700 11px "JetBrains Mono","Noto Sans Thai",sans-serif;padding:3px 10px;border-radius:999px;background:#F3EFE8;color:#4B4B55;width:fit-content}
 .tag.free{background:#DCFCE7;color:#166534}.tag.best{background:var(--ac);color:#fff}
@@ -499,7 +506,22 @@ function renderCards(){
   const tag=p.tier==='free'?'<span class="tag free">'+T.free+'</span>':p.tier==='bundle'?'<span class="tag best">'+T.best+'</span>':'<span class="tag">39 '+T.thb+'</span>';
   const has=isOwned(p.id);
   const arr=CARD_LOOP[p.id];const initDemo=arr?arr[loopTick%arr.length]:p.demo;
-  d.innerHTML='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>'+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+
+  let thumbHtml='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>';
+  if(p.id==='capybara-pastel'){
+   thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +'<img class="capy-frame-mini" src="assets/previews/capy-frame.png" alt="Frame 9:16">'
+    +'<img class="capy-walk" style="animation-delay:0s" src="assets/previews/capy-wave.png" alt="Wave">'
+    +'<img class="capy-walk" style="animation-delay:.18s" src="assets/previews/capy-laptop.png" alt="Laptop">'
+    +'<img class="capy-walk" style="animation-delay:.36s" src="assets/previews/capy-boba.png" alt="Boba">'
+    +'<img class="capy-walk" style="animation-delay:.54s" src="assets/previews/capy-thumbsup.png" alt="Thumbs Up">'
+    +'</div>';
+  }else if(p.id==='capybara-free'){
+   thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +'<img class="capy-frame-mini" src="assets/previews/capy-frame.png" alt="Free Frame">'
+    +'<img class="capy-walk capy-patrol" src="assets/previews/capy-wave.png" alt="Walking Capybara">'
+    +'</div>';
+  }
+  d.innerHTML=thumbHtml+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+
    '<div class="price">'+(p.price?p.price+' '+T.thb:'0 '+T.thb)+(p.was?' <s>'+p.was+' '+T.thb+'</s>':'')+'</div>';
   const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
