@@ -20,7 +20,7 @@ const WH_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString('hex');
 const ORDERS_FILE = path.join(ROOT, 'tools', 'orders.json');
 
-const FREE = new Set(['typewriter-starter', 'lyric-lite']);
+const FREE = new Set(['typewriter-starter', 'lyric-lite', 'capybara-free']);
 const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack', 'viral-quotes', 'lofi-loops', 'capybara-pastel'];
 const LINK_MAP = {
   '6oUeV612EeQN2WVeOxcIE01': 'neon-code',

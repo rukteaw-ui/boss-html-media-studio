@@ -174,6 +174,7 @@ const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-q
 const PRODUCTS=[
  {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
  {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
+ {id:'capybara-free',cat:'free',name:'Capybara Free Trial',tier:'free',price:0,desc:'ทดลองฟรี! กรอบคาปิบาร่าพาสเทล 9:16 + สติกเกอร์ 1 ท่า (มีลายน้ำจางๆ)',th:'background:linear-gradient(135deg,#FDF2F8,#FEF3C7);color:#BE185D',demo:'🦫 Free Sample'},
  {id:'neon-code',cat:'video',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
  {id:'night-terminal',cat:'video',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
  {id:'shop-promo',cat:'video',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
@@ -201,6 +202,7 @@ const LANG_LOOP=['너를 기다리고 있어','ฉันจะรอเธออ
 const CARD_LOOP={
  'typewriter-starter':['type("사랑해")','type("รักนะ")','type("好きだよ")','type("love you")'],
  'lyric-lite':['너를 기다릴게','รอเธออยู่ตรงนี้','ずっと待ってる','waiting for you'],
+ 'capybara-free':['🦫 Free Frame','🩷 Pastel Trial','✨ Watermarked','🎁 Try Free'],
  'neon-code':['lyric[0] = "기다려"','lyric[0] = "คิดถึง"','lyric[0] = "会いたい"','lyric[0] = "miss u"'],
  'night-terminal':['> status: 사랑해','> status: ออนไลน์','> status: 接続中','> status: ONLINE'],
  'shop-promo':['sale("오늘만")','sale("ลด 50%")','sale("限定")','sale("TODAY")'],
@@ -270,9 +272,9 @@ const I18N={
  th:{
   libBtn:'คลังของฉัน',hTitle:'สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า',
   hLead:'ใส่ข้อความ คำคม โปรโมชัน หรือเนื้อเพลง ให้ Gemini / Antigravity / Claude Code เรนเดอร์เป็นวิดีโอ 9:16 พร้อมลง TikTok & Reels',
-  ctaBuy:'ดูสินค้า',ctaHow:'ใช้งานยังไง',tr1:'✓ ฟรี 2 สกิล',tr2:'✓ 39 บาท/สกิล ไม่มีลายน้ำ',tr3:'✓ เหมาทั้งร้าน 99 บาท',
+  ctaBuy:'ดูสินค้า',ctaHow:'ใช้งานยังไง',tr1:'✓ ฟรี 3 สกิล',tr2:'✓ 39 บาท/สกิล ไม่มีลายน้ำ',tr3:'✓ เหมาทั้งร้าน 99 บาท',
   tryPh:'พิมพ์ข้อความลองเองได้ (เว้นว่าง = วนทุกภาษาอัตโนมัติ)',tryHint:'วนอัตโนมัติ: เกาหลี · ไทย · ญี่ปุ่น · อังกฤษ (พิมพ์เองได้เลย)',
-  catH:'เลือกสกิล',catSub:'ฟรี 2 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ',
+  catH:'เลือกสกิล',catSub:'ฟรี 3 ตัวให้ลองก่อน ตัวเสียเงินไม่มีลายน้ำ',
   howH:'ใช้งาน 3 ขั้น',howSub:'ไม่ต้องเขียนโค้ดเอง',
   st1H:'เลือกและรับสกิล',st1P:'ฟรีดาวน์โหลดได้ทันที ส่วนสกิลเสียเงินจ่ายผ่าน Stripe (PromptPay / บัตร) แล้วปลดล็อกอัตโนมัติทันที',
   st2H:'วาง SKILL.md',st2P:'เปิดคลังของฉัน กดคัดลอก แล้ววางลงแอป AI พร้อมข้อความหรือไฟล์เสียงของคุณ',
@@ -285,6 +287,7 @@ const I18N={
   desc:{
    'typewriter-starter':'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',
    'lyric-lite':'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',
+   'capybara-free':'ทดลองฟรี! กรอบคาปิบาร่าพาสเทล 9:16 + สติกเกอร์ 1 ท่า (มีลายน้ำจางๆ)',
    'neon-code':'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',
    'night-terminal':'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',
    'shop-promo':'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',
@@ -299,9 +302,9 @@ const I18N={
  en:{
   libBtn:'My Library',hTitle:'AI Vertical 9:16 Typer Skills<br>Lyrics · Quotes · Shop Promos',
   hLead:'Drop your lyrics, quotes, or promo text into Gemini / Antigravity / Claude Code and render ready-to-post 9:16 videos for TikTok & Reels.',
-  ctaBuy:'Browse Skills',ctaHow:'How it works',tr1:'✓ 2 Free Skills',tr2:'✓ 39 THB / Skill · No Watermark',tr3:'✓ Full Bundle 99 THB',
+  ctaBuy:'Browse Skills',ctaHow:'How it works',tr1:'✓ 3 Free Skills',tr2:'✓ 39 THB / Skill · No Watermark',tr3:'✓ Full Bundle 99 THB',
   tryPh:'Type custom text (leave empty = auto-loop all languages)',tryHint:'Auto-loop: Korean · Thai · Japanese · English (or type your own)',
-  catH:'Choose Your Skill',catSub:'Try 2 free skills first — paid skills remove the watermark',
+  catH:'Choose Your Skill',catSub:'Try 3 free skills first — paid skills remove the watermark',
   howH:'3 Simple Steps',howSub:'No coding required',
   st1H:'Pick & Unlock',st1P:'Download free skills instantly, or pay via Stripe (PromptPay / Card) to unlock instantly.',
   st2H:'Paste SKILL.md',st2P:'Open My Library, copy SKILL.md, and paste into your AI app with your text or audio.',
@@ -314,6 +317,7 @@ const I18N={
   desc:{
    'typewriter-starter':'Clean dark stage with char-by-char typing and blinking cursor (watermarked)',
    'lyric-lite':'Minimal warm cream line-by-line reveal (watermarked)',
+   'capybara-free':'Free watermarked trial: 9:16 kawaii capybara frame + 1 sticker',
    'neon-code':'Blurred code background with purple/green neon glow — no watermark',
    'night-terminal':'Green/cyan terminal with scanlines for tech, status, and moody clips',
    'shop-promo':'Promo & ad typing skill with price badge and brand callout',
@@ -397,6 +401,10 @@ const SAMPLES={
   'ใช้ใน CapCut: นำเข้า overlay_editorial.png วางเป็น Overlay บนคลิป 9:16 แล้วพิมพ์คำคมตรงกลาง',
   'ใช้กับ AI: สร้างพื้นหลังฝนตก 9:16 แล้วซ้อนกรอบ overlay_neon_corners.png ด้านบน'
  ],
+ 'capybara-free':[
+  'ใช้ใน CapCut: วาง capybara_frame_916_free.png ทับคลิป 9:16 (มีลายน้ำตัวอย่าง) + แปะ sticker_wave_free.png',
+  'อยากได้แบบไม่มีลายน้ำ + สติกเกอร์ครบ 4 ท่า กดซื้อ Capybara Pastel Pack (39 บาท) ได้เลย!'
+ ],
  'capybara-pastel':[
   'ใช้ใน CapCut: วาง capybara_frame_916.png ทับคลิป 9:16 (ตรงกลางโปร่งใส!) แล้วแปะ sticker_boba.png มุมจอ',
   'ใช้กับ AI: ทำคลิปคำคมพาสเทล 9:16 แล้วซ้อนกรอบ capybara_frame_916.png ด้านบน'
@@ -464,6 +472,12 @@ function openReady(p){
   ['overlay_editorial.png','overlay_neon_corners.png'].forEach(w=>{
    const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🖼 '+w;
    aw.href=tok?'/api/skill/'+p.id+'/'+w+'?dl=1&token='+encodeURIComponent(tok):'skills_pack/'+p.id+'/'+w;
+   aw.download='TyperStudio-'+w;sec.appendChild(aw);
+  });
+ }else if(p.id==='capybara-free'){
+  ['capybara_frame_916_free.png','sticker_wave_free.png'].forEach(w=>{
+   const aw=document.createElement('a');aw.className='link-mut';aw.textContent='🦫 '+w;
+   aw.href='/api/skill/'+p.id+'/'+w+'?dl=1';
    aw.download='TyperStudio-'+w;sec.appendChild(aw);
   });
  }else if(p.id==='capybara-pastel'){
