@@ -51,24 +51,35 @@ h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.16;margin:16px 0
 section{padding:44px 0}
 h2{font-size:30px;font-weight:800;margin:0 0 6px;letter-spacing:-.6px}
 .sub{color:var(--mut);margin:0 0 24px;font-size:15.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:11px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(20,20,24,.08);border-color:#D6CBC0}
-.card.bundle{border-color:var(--ac);background:linear-gradient(155deg,#FFF9F4,#FFEDE0);box-shadow:0 14px 32px rgba(234,88,12,.12)}
-.thumb{height:106px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 14.5px "JetBrains Mono","Noto Sans Thai",monospace;padding:10px;text-align:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(20,20,24,.09);border-color:#D6CBC0}
+.card.bundle{border-color:var(--ac);background:linear-gradient(155deg,#FFF9F4,#FFEDE0);box-shadow:0 14px 32px rgba(234,88,12,.13)}
+.thumb{height:142px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 14.5px "JetBrains Mono","Noto Sans Thai",monospace;padding:12px;text-align:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);perspective:700px}
 .thumb::after{content:"";display:inline-block;width:7px;height:1.15em;background:currentColor;margin-left:5px;opacity:.85;animation:blink 1s steps(1) infinite;vertical-align:middle}
-.thumb.imgprev::after{display:none}
+.thumb.imgprev::after,.thumb.oled3d::after{display:none}
 .thumb.imgprev{gap:6px;padding:8px 12px}
-.capy-walk{height:78px;width:auto;object-fit:contain;animation:capyBob .7s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.thumb.oled3d{background:#030408;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.oled-bg{position:absolute;inset:0;opacity:.22;font:700 10px/1.6 "JetBrains Mono",monospace;color:#94A3B8;text-align:left;padding:8px 12px;filter:blur(1px);pointer-events:none;transform:rotate(-4deg) scale(1.1)}
+.tilt3d{position:relative;z-index:1;padding:10px 14px;border-radius:12px;background:rgba(10,12,20,.86);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 28px rgba(0,0,0,.65);transform:rotateX(7deg) rotateY(-6deg);transition:transform .25s ease;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover .tilt3d{transform:rotateX(0deg) rotateY(0deg) scale(1.03)}
+.dots{position:absolute;left:11px;bottom:10px;display:flex;gap:5px;z-index:2}
+.dots i{width:8px;height:8px;border-radius:50%;display:block;box-shadow:0 0 6px currentColor}
+.badge-top{position:absolute;top:10px;left:10px;z-index:3}
+.capy-walk{height:88px;width:auto;object-fit:contain;animation:capyBob .7s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
 .capy-patrol{animation:capyWalk 5s ease-in-out infinite alternate,capyBob .55s ease-in-out infinite alternate}
-.capy-frame-mini{height:88px;width:auto;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.capy-frame-mini{height:106px;width:auto;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 @keyframes capyBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
 @keyframes capyWalk{0%{transform:translateX(-18px)}100%{transform:translateX(18px)}}
 @keyframes blink{50%{opacity:0}}
 .tag{display:inline-block;font:700 11px "JetBrains Mono","Noto Sans Thai",sans-serif;padding:3px 10px;border-radius:999px;background:#F3EFE8;color:#4B4B55;width:fit-content}
-.tag.free{background:#DCFCE7;color:#166534}.tag.best{background:var(--ac);color:#fff}
-.card h3{margin:0;font-size:19px;font-weight:700}.card p{margin:0;color:var(--mut);font-size:14px;flex:1}
-.price{font-size:28px;font-weight:800;letter-spacing:-.5px}.price s{font-size:14px;color:var(--mut);font-weight:500;margin-left:4px}
+.tag.free{background:#DCFCE7;color:#166534}.tag.best{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.3)}
+.save-pill{display:inline-block;font:700 11.5px "Prompt","Noto Sans Thai",sans-serif;padding:2px 9px;border-radius:999px;background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0;margin-left:6px;vertical-align:middle}
+.card h3{margin:0;font-size:18.5px;font-weight:700;line-height:1.3}.card p{margin:0;color:var(--mut);font-size:13.5px;flex:1;line-height:1.55}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.price{font-size:24px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}.price s{font-size:13.5px;color:var(--mut);font-weight:500;margin-left:2px}
+.pv-link{background:none;border:0;color:var(--ac);font:600 13.5px "Prompt","Noto Sans Thai",sans-serif;cursor:pointer;padding:4px 2px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.pv-link:hover{text-decoration:underline}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .step{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px}
 .step b{display:inline-block;font:700 12px "JetBrains Mono",monospace;color:var(--ac);background:#FFF0E5;padding:3px 10px;border-radius:999px;margin-bottom:8px}
@@ -185,22 +196,23 @@ pre.doc{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px so
 <script>
 /* ===== CONFIG: ข้อมูลร้าน (แก้ตรงนี้) ===== */
 const SHOP={line:''};
-const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper','capy-affirmation-cards'];
+const PAID=['neon-code','night-terminal','shop-promo','sfx-capcut-pack','viral-quotes','lofi-loops','capybara-pastel','capy-study-goodnotes','capy-wallpaper','capy-affirmation-cards','tri-color-oled'];
 const PRODUCTS=[
- {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")'},
- {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게'},
+ {id:'typewriter-starter',cat:'free',name:'Typewriter Starter',tier:'free',price:0,desc:'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',th:'background:#0B0B0F;color:#F4F4F5',demo:'type("사랑해")',dots:['#F4F4F5','#EA580C']},
+ {id:'lyric-lite',cat:'free',name:'Lyric Lite',tier:'free',price:0,desc:'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',th:'background:#FAF8F5;color:#18181B;border:1px solid #E7E1D8',demo:'너를 기다릴게',dots:['#18181B','#EA580C']},
  {id:'capybara-free',cat:'free',name:'Capybara Free Trial',tier:'free',price:0,desc:'ทดลองฟรี! กรอบคาปิบาร่าพาสเทล 9:16 + สติกเกอร์ 1 ท่า (มีลายน้ำจางๆ)',th:'background:linear-gradient(135deg,#FDF2F8,#FEF3C7);color:#BE185D',demo:'🦫 Free Sample'},
- {id:'neon-code',cat:'video',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"'},
- {id:'night-terminal',cat:'video',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해'},
- {id:'shop-promo',cat:'video',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")'},
- {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=viral-quotes',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"'},
+ {id:'tri-color-oled',cat:'video',name:'Tri-Color OLED (Ink & Glow)',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=tri-color-oled',desc:'จอ OLED ดำสนิท เอียง 3 มิติ แสงเรือง 3 สี (โทนสีหมึก Ink Noir · ซากุระ · ไอซ์บลู) ไม่มีลายน้ำ',th:'background:#030408;color:#38BDF8',demo:'heart.warm("ずっと")',oled:true,dots:['#38BDF8','#F43F5E','#FDE047','#5EEAD4']},
+ {id:'neon-code',cat:'video',name:'Neon Code',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01',desc:'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',th:'background:#05050A;color:#4ADE80;text-shadow:0 0 10px #A855F7',demo:'lyric[0] = "기다려"',oled:true,dots:['#A855F7','#4ADE80','#F0ABFC']},
+ {id:'night-terminal',cat:'video',name:'Night Terminal (Command)',tier:'paid',price:39,stripe:'https://buy.stripe.com/fZucMYh1C6khapn49TcIE00',desc:'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',th:'background:#020A08;color:#22D3EE',demo:'> status: 사랑해',oled:true,dots:['#22D3EE','#34D399','#D1FAE5']},
+ {id:'shop-promo',cat:'video',name:'Shop Promo',tier:'paid',price:39,stripe:'https://buy.stripe.com/14AdR2cLm24155349TcIE02',desc:'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',th:'background:#0A0604;color:#FB923C',demo:'sale("오늘만")',oled:true,dots:['#FB923C','#FACC15','#F87171']},
+ {id:'viral-quotes',cat:'video',name:'Viral Quotes & Story',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=viral-quotes',desc:'สกิลทำคลิปคำคม & สตอรี่ไวรัล (เจาะมัธยม/วัยรุ่น) โทนหม่น-ชมพู-ส้ม',th:'background:linear-gradient(135deg,#3B0764,#831843);color:#FBCFE8',demo:'"แค่เธอทักมาก็พอ"',oled:true,dots:['#FBCFE8','#C084FC','#FB923C']},
  {id:'sfx-capcut-pack',cat:'assets',name:'CapCut & ASMR SFX Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=sfx-capcut-pack',desc:'ไฟล์เสียงคีย์บอร์ด ASMR, ป๊อป, วูช, ติ๊ง (.wav) + สูตร CapCut 9:16 ไร้ลิขสิทธิ์',th:'background:linear-gradient(135deg,#1E1B4B,#312E81);color:#A5B4FC',demo:'🔊 ASMR + CapCut'},
  {id:'lofi-loops',cat:'assets',name:'Lo-fi & PNG Overlays',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=lofi-loops',desc:'กรอบโปร่งใส 1080×1920 (.png) ใช้ใน CapCut ทันที + สกิลพื้นหลัง Lo-fi',th:'background:linear-gradient(135deg,#0F172A,#1E293B);color:#38BDF8',demo:'🖼 9:16 PNG Frames'},
  {id:'capybara-pastel',cat:'assets',name:'Capybara Pastel Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capybara-pastel',desc:'กรอบวิดีโอ 9:16 พาสเทลโปร่งใส + สติกเกอร์คาปิบาร่าใส่แว่น 4 ท่า (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FCE7F3,#FFEDD5);color:#9D174D',demo:'🦫 Capybara 9:16 PNG'},
  {id:'capy-study-goodnotes',cat:'assets',name:'Capy Study Club (GoodNotes)',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-study-goodnotes',desc:'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',th:'background:linear-gradient(135deg,#ECFDF5,#FEF3C7);color:#065F46',demo:'📓 GoodNotes PNGs'},
  {id:'capy-wallpaper',cat:'assets',name:'Capybara Cloud Wallpaper',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-wallpaper',desc:'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',th:'background:linear-gradient(135deg,#F3E8FF,#FCE7F3);color:#6B21A8',demo:'📱 9:16 Wallpaper'},
  {id:'capy-affirmation-cards',cat:'assets',name:'Capybara Mood & Story Pack',tier:'paid',price:39,stripe:'https://buy.stripe.com/6oUeV612EeQN2WVeOxcIE01?client_reference_id=capy-affirmation-cards',desc:'การ์ดคำคมพลังบวก 4 แบบ + กรอบสตอรี่ 9:16 DAILY MOOD เจาะช่องโปร่งใส (.png ไร้ลิขสิทธิ์)',th:'background:linear-gradient(135deg,#FEF3C7,#DCFCE7);color:#166534',demo:'🍊 Daily Mood PNGs'},
- {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:390,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (10 ตัว) คุ้มที่สุด',th:'background:#EA580C;color:#fff',demo:'all("사랑해")'}
+ {id:'bundle',cat:'bundle',name:'Full Bundle · เหมาทั้งร้าน',tier:'bundle',price:99,was:429,stripe:'https://buy.stripe.com/28EdR29za4c9553cGpcIE03',desc:'ปลดล็อกสกิล OLED สีหมึก เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (11 ตัว) คุ้มที่สุด',th:'background:#05050A;color:#fff',demo:'all("사랑해")',oled:true,dots:['#EA580C','#38BDF8','#F43F5E','#4ADE80','#FDE047']}
 ];
 const $=id=>document.getElementById(id);
 const store={get(){try{return JSON.parse(localStorage.getItem('ts_owned')||'[]')}catch(e){return[]}},set(a){localStorage.setItem('ts_owned',JSON.stringify([...new Set(a)]))}};
@@ -210,6 +222,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';cle
 const STY={
  'typewriter-starter':{bg:'#0B0B0F',fg:'#F4F4F5',ac:'#EA580C',mode:'plain',wm:true},
  'lyric-lite':{bg:'#FAF8F5',fg:'#18181B',ac:'#EA580C',mode:'lite',wm:true},
+ 'tri-color-oled':{bg:'#030408',fg:'#F8FAFC',ac:'#38BDF8',ac2:'#F43F5E',mode:'neon',label:'heart.warm ='},
  'neon-code':{bg:'#05050A',fg:'#fff',ac:'#A855F7',ac2:'#4ADE80',mode:'neon',label:'lyric[0] ='},
  'warm-cassette':{bg:'#F6EFE4',fg:'#2A1D14',ac:'#EA580C',mode:'cass'},
  'night-terminal':{bg:'#020A08',fg:'#D1FAE5',ac:'#22D3EE',ac2:'#34D399',mode:'term'},
@@ -221,6 +234,7 @@ const CARD_LOOP={
  'typewriter-starter':['type("사랑해")','type("รักนะ")','type("好きだよ")','type("love you")'],
  'lyric-lite':['너를 기다릴게','รอเธออยู่ตรงนี้','ずっと待ってる','waiting for you'],
  'capybara-free':['🦫 Free Frame','🩷 Pastel Trial','✨ Watermarked','🎁 Try Free'],
+ 'tri-color-oled':['heart.warm("ずっと")','ink.glow("ยังรออยู่")','sakura.say("사랑해")','arctic.log("miss u")'],
  'neon-code':['lyric[0] = "기다려"','lyric[0] = "คิดถึง"','lyric[0] = "会いたい"','lyric[0] = "miss u"'],
  'night-terminal':['> status: 사랑해','> status: ออนไลน์','> status: 接続中','> status: ONLINE'],
  'shop-promo':['sale("오늘만")','sale("ลด 50%")','sale("限定")','sale("TODAY")'],
@@ -229,7 +243,7 @@ const CARD_LOOP={
  'lofi-loops':['🖼 Editorial PNG','🖼 Neon Corners','🌧 Lo-fi Loop','✨ 1080×1920'],
  'capybara-pastel':['🦫 Capybara 9:16','🩷 Pastel Frame','🧋 Boba Sticker','✨ 4 PNG Stickers'],
  'capy-affirmation-cards':['🍊 Mood Cards','✨ Story 9:16','🍵 Chill Mode','👍 Good Vibes'],
- 'bundle':['all("사랑해")','all("ครบ 10 ตัว")','all("全テーマ")','all("10-in-1")']
+ 'bundle':['all("사랑해")','all("ครบ 11 ตัว")','all("全テーマ")','all("11-in-1")']
 };
 let cur='neon-code';const cv=$('stage'),g=cv.getContext('2d'),W=540,H=960;
 function fit(text,font,maxW,start){let s=start;g.font=font(s);while(g.measureText(text).width>maxW&&s>20){s-=2;g.font=font(s)}return s}
@@ -286,7 +300,7 @@ requestAnimationFrame(frame);
 const owned=()=>store.get();
 function isOwned(id){const o=owned();return o.includes(id)||(id==='bundle'&&PAID.every(x=>o.includes(x)))}
 let loopTick=0;
-setInterval(()=>{loopTick++;document.querySelectorAll('.thumb[data-pid]').forEach(el=>{const arr=CARD_LOOP[el.dataset.pid];if(arr)el.textContent=arr[loopTick%arr.length]})},2200);
+setInterval(()=>{loopTick++;document.querySelectorAll('[data-pid]').forEach(el=>{const arr=CARD_LOOP[el.dataset.pid];if(arr)el.textContent=arr[loopTick%arr.length]})},2200);
 const I18N={
  th:{
   libBtn:'คลังของฉัน',hTitle:'สกิล AI ทำคลิปพิมพ์ดีดแนวตั้ง<br>เนื้อเพลง · คำคม · โปรโมตร้านค้า',
@@ -301,12 +315,13 @@ const I18N={
   stripeBtn:'💳 จ่ายด้วยบัตร / PromptPay ผ่าน Stripe',codePh:'รหัสปลดล็อก เช่น XXXX-XXXX-XXXX',codeGo:'ปลดล็อก',
   libH:'📚 คลังของฉัน',libSub:'สกิลที่ปลดล็อกแล้วเก็บในเบราว์เซอร์นี้',libFoot:'ล้างข้อมูลเบราว์เซอร์จะทำให้คลังหาย ให้กรอกรหัสเดิมอีกครั้งเพื่อปลดล็อกใหม่',
   libEmpty:'ยังไม่มีสกิลในคลัง กด "รับฟรี" ที่ Starter หรือปลดล็อกสกิลที่ซื้อ',
-  free:'ฟรี',best:'คุ้มสุด',thb:'บาท',owned:'อยู่ในคลังแล้ว · เปิดดู',getFree:'รับฟรี',buy:'ซื้อ',pv:'▶ ดูตัวอย่าง',unlocked:'ปลดล็อกแล้ว',
+  free:'ฟรี',best:'คุ้มสุด',thb:'บาท',owned:'อยู่ในคลังแล้ว · เปิดดู',getFree:'รับฟรี',buy:'ซื้อธีมนี้ —',pv:'ดูตัวอย่าง ↗',save:'ประหยัด',unlocked:'ปลดล็อกแล้ว',
   copy:'คัดลอก SKILL.md',guide:'อ่านคู่มือ',dl:'ดาวน์โหลด',
   desc:{
    'typewriter-starter':'พิมพ์ทีละตัวบนพื้นมืดเรียบ เหมาะลองครั้งแรก (มีลายน้ำ)',
    'lyric-lite':'เนื้อเพลงขึ้นทีละบรรทัดแบบเรียบ โทนครีม (มีลายน้ำ)',
    'capybara-free':'ทดลองฟรี! กรอบคาปิบาร่าพาสเทล 9:16 + สติกเกอร์ 1 ท่า (มีลายน้ำจางๆ)',
+   'tri-color-oled':'จอ OLED ดำสนิท เอียง 3 มิติ แสงเรือง 3 สี (โทนสีหมึก Ink Noir · ซากุระ · ไอซ์บลู) ไม่มีลายน้ำ',
    'neon-code':'โค้ดเบลอพื้นหลัง ตัวอักษรเรืองม่วง/เขียว ไม่มีลายน้ำ',
    'night-terminal':'หน้าจอเทอร์มินัลเขียว/ฟ้า สแกนไลน์ สำหรับเพลงเท่ๆ และงานคอมมานด์',
    'shop-promo':'คลิปโปรโมตร้านค้า ป้ายราคา และปุ่มสั่งซื้อ',
@@ -317,7 +332,7 @@ const I18N={
    'capy-study-goodnotes':'สติกเกอร์แต่งแพลนเนอร์ GoodNotes / iPad (TO DO, โต๊ะเรียน, DONE!, Tracker) 5 ไฟล์ PNG โปร่งใส',
    'capy-wallpaper':'วอลเปเปอร์หน้าจอล็อกมือถือ 9:16 Full HD พาสเทล เว้นช่องนาฬิกาด้านบนพอดี',
    'capy-affirmation-cards':'การ์ดคำคมพลังบวก 4 แบบ + กรอบสตอรี่ 9:16 DAILY MOOD เจาะช่องโปร่งใส (.png ไร้ลิขสิทธิ์)',
-   'bundle':'ปลดล็อกสกิล เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (10 ตัว) คุ้มที่สุด'
+   'bundle':'ปลดล็อกสกิล OLED สีหมึก เสียง SFX สติกเกอร์ GoodNotes วอลเปเปอร์ การ์ดคำคม และกรอบทั้งหมด (11 ตัว) คุ้มที่สุด'
   },
   cats:[['all','ทั้งหมด'],['free','🎁 ฟรี'],['video','🎬 สกิลทำคลิป'],['assets','🔊 เสียง & กราฟิก'],['bundle','⭐ เหมาทั้งร้าน']]
  },
@@ -334,12 +349,13 @@ const I18N={
   stripeBtn:'💳 Pay by Card / PromptPay via Stripe',codePh:'Unlock code e.g. XXXX-XXXX-XXXX',codeGo:'Unlock',
   libH:'📚 My Library',libSub:'Unlocked skills are saved in this browser',libFoot:'Clearing browser data resets your library — re-enter your code anytime to restore.',
   libEmpty:'No skills yet. Claim a free starter skill or unlock a paid pack.',
-  free:'Free',best:'Best Value',thb:'THB',owned:'In Library · Open',getFree:'Get Free',buy:'Buy',pv:'▶ Preview',unlocked:'Unlocked',
+  free:'Free',best:'Best Value',thb:'THB',owned:'In Library · Open',getFree:'Get Free',buy:'Get Theme —',pv:'Preview ↗',save:'Save',unlocked:'Unlocked',
   copy:'Copy SKILL.md',guide:'Read Guide',dl:'Download',
   desc:{
    'typewriter-starter':'Clean dark stage with char-by-char typing and blinking cursor (watermarked)',
    'lyric-lite':'Minimal warm cream line-by-line reveal (watermarked)',
    'capybara-free':'Free watermarked trial: 9:16 kawaii capybara frame + 1 sticker',
+   'tri-color-oled':'True black 3D-tilted OLED stage with tri-color ink & glow themes (Ink Noir · Sakura · Arctic) — no watermark',
    'neon-code':'Blurred code background with purple/green neon glow — no watermark',
    'night-terminal':'Green/cyan terminal with scanlines for tech, status, and moody clips',
    'shop-promo':'Promo & ad typing skill with price badge and brand callout',
@@ -350,7 +366,7 @@ const I18N={
    'capy-study-goodnotes':'5 transparent PNG stickers for GoodNotes / iPad planners (TO DO, Study Desk, DONE!, Tracker)',
    'capy-wallpaper':'Full HD 9:16 pastel capybara mobile lockscreen wallpaper with clean top clock space',
    'capy-affirmation-cards':'4 transparent pastel Capybara mood cards + 9:16 DAILY MOOD story overlay PNG (royalty-free)',
-   'bundle':'Unlock all 10 paid skills, SFX packs, GoodNotes stickers, mood cards & wallpapers'
+   'bundle':'Unlock all 11 paid skills, OLED ink themes, SFX packs, GoodNotes stickers, mood cards & wallpapers'
   },
   cats:[['all','All'],['free','🎁 Free'],['video','🎬 Video Skills'],['assets','🔊 SFX & Assets'],['bundle','⭐ Bundle']]
  }
@@ -401,6 +417,10 @@ const SAMPLES={
  'lyric-lite':[
   '너를 기다리고 있어 / 오늘 밤도 네 생각뿐이야',
   'รอเธออยู่ตรงนี้ / ต่อให้เธอไม่กลับมาแล้วก็ตาม'
+ ],
+ 'tri-color-oled':[
+  'heart.warm("เธอคือความสบายใจ") // โทนสีหมึก Ink Noir',
+  'say("ずっとここにいるよ") // โทนซากุระ Sakura Glow'
  ],
  'neon-code':[
   'const love = "ฉันจะรอเธอ"; / await forever();',
@@ -549,12 +569,20 @@ function renderCards(){
  const c=$('cards');c.innerHTML='';const T=I18N[lang];
  PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat).forEach(p=>{
   const d=document.createElement('div');d.className='card'+(p.tier==='bundle'?' bundle':'');
-  const tag=p.tier==='free'?'<span class="tag free">'+T.free+'</span>':p.tier==='bundle'?'<span class="tag best">'+T.best+'</span>':'<span class="tag">39 '+T.thb+'</span>';
+  const topBadge=p.tier==='free'?'<span class="tag free badge-top">'+T.free+'</span>':p.tier==='bundle'?'<span class="tag best badge-top">✨ '+T.best+'</span>':'';
+  const dotsHtml=p.dots?'<div class="dots">'+p.dots.map(col=>'<i style="background:'+col+';color:'+col+'"></i>').join('')+'</div>':'';
   const has=isOwned(p.id);
   const arr=CARD_LOOP[p.id];const initDemo=arr?arr[loopTick%arr.length]:p.demo;
-  let thumbHtml='<div class="thumb" data-pid="'+p.id+'" style="'+p.th+'">'+initDemo+'</div>';
-  if(p.id==='capybara-pastel'){
+  let thumbHtml='<div class="thumb" style="'+p.th+'">'+topBadge+'<span data-pid="'+p.id+'">'+initDemo+'</span>'+dotsHtml+'</div>';
+  if(p.oled){
+   thumbHtml='<div class="thumb oled3d" style="'+p.th+'">'
+    +topBadge
+    +'<div class="oled-bg">const ink = await glow();<br>heart.warm("ずっとここにいる");<br>return memory(2026);</div>'
+    +'<div class="tilt3d" data-pid="'+p.id+'" style="color:'+(p.dots?p.dots[0]:'#38BDF8')+';text-shadow:0 0 12px '+(p.dots&&p.dots[1]?p.dots[1]:'#F43F5E')+'">'+initDemo+'</div>'
+    +dotsHtml+'</div>';
+  }else if(p.id==='capybara-pastel'){
    thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +topBadge
     +'<img class="capy-frame-mini" src="assets/previews/capy-frame.png" alt="Frame 9:16">'
     +'<img class="capy-walk" style="animation-delay:0s" src="assets/previews/capy-wave.png" alt="Wave">'
     +'<img class="capy-walk" style="animation-delay:.18s" src="assets/previews/capy-laptop.png" alt="Laptop">'
@@ -563,6 +591,7 @@ function renderCards(){
     +'</div>';
   }else if(p.id==='capybara-free'){
    thumbHtml='<div class="thumb imgprev" style="'+p.th+'">'
+    +topBadge
     +'<img class="capy-frame-mini" src="assets/previews/capy-frame.png" alt="Free Frame">'
     +'<img class="capy-walk capy-patrol" src="assets/previews/capy-wave.png" alt="Walking Capybara">'
     +'</div>';
@@ -582,23 +611,24 @@ function renderCards(){
     +'<img class="capy-walk" src="assets/previews/capy-wave.png" alt="Capybara">'
     +'</div>';
   }
-  d.innerHTML=thumbHtml+tag+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>'+
-   '<div class="price">'+(p.price?p.price+' '+T.thb:'0 '+T.thb)+(p.was?' <s>'+p.was+' '+T.thb+'</s>':'')+'</div>';
-  const acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-  const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.flex='1';
+  const saveHtml=p.was?'<span class="save-pill">'+T.save+' '+(p.was-p.price)+' '+T.thb+'</span>':'';
+  d.innerHTML=thumbHtml+'<h3>'+p.name+'</h3><p>'+(T.desc[p.id]||p.desc)+'</p>';
+  const prow=document.createElement('div');prow.className='price-row';
+  prow.innerHTML='<div class="price">'+(p.price?p.price+' '+T.thb:'0 '+T.thb)+(p.was?' <s>'+p.was+' '+T.thb+'</s>':'')+saveHtml+'</div>';
+  if(p.id==='sfx-capcut-pack'){
+   const pv=document.createElement('button');pv.className='pv-link';pv.textContent='🔊 '+(lang==='th'?'ฟังเสียง':'Play SFX');
+   pv.onclick=()=>{playSfxDemo();toast(lang==='th'?'กำลังเล่นเสียงตัวอย่าง ASMR':'Playing ASMR SFX sample')};
+   prow.appendChild(pv);
+  }else if(STY[p.id]){
+   const pv=document.createElement('button');pv.className='pv-link';pv.textContent=T.pv;
+   pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
+   prow.appendChild(pv);
+  }
+  d.appendChild(prow);
+  const b=document.createElement('button');b.className='btn '+(has?'ghost':'or');b.style.width='100%';
   b.textContent=has?T.owned:(p.tier==='free'?T.getFree:T.buy+' '+p.price+' '+T.thb);
   b.onclick=()=>{if(has){if(p.id==='bundle')openLib();else openReady(p)}else if(p.tier==='free'){store.set([...owned(),p.id]);sync();toast(p.name+' ✓');openReady(p)}else openPay(p)};
-  acts.appendChild(b);
-  if(p.id==='sfx-capcut-pack'){
-   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent='🔊 '+(lang==='th'?'ฟังเสียง':'Play SFX');
-   pv.onclick=()=>{playSfxDemo();toast(lang==='th'?'กำลังเล่นเสียงตัวอย่าง ASMR':'Playing ASMR SFX sample')};
-   acts.appendChild(pv);
-  }else if(STY[p.id]){
-   const pv=document.createElement('button');pv.className='btn ghost sm';pv.textContent=T.pv;
-   pv.onclick=()=>{selectTab(p.id);window.scrollTo({top:0,behavior:'smooth'})};
-   acts.appendChild(pv);
-  }
-  d.appendChild(acts);c.appendChild(d)})}
+  d.appendChild(b);c.appendChild(d)})}
 function sync(){$('libCount').textContent=owned().filter(id=>id!=='bundle').length;renderCards();renderLib()}
 
 /* ---------- PAYMENT ---------- */

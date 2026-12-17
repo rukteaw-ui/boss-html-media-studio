@@ -21,7 +21,7 @@ const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString
 const ORDERS_FILE = path.join(ROOT, 'tools', 'orders.json');
 
 const FREE = new Set(['typewriter-starter', 'lyric-lite', 'capybara-free']);
-const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack', 'viral-quotes', 'lofi-loops', 'capybara-pastel', 'capy-study-goodnotes', 'capy-wallpaper', 'capy-affirmation-cards'];
+const PAID = ['neon-code', 'night-terminal', 'shop-promo', 'sfx-capcut-pack', 'viral-quotes', 'lofi-loops', 'capybara-pastel', 'capy-study-goodnotes', 'capy-wallpaper', 'capy-affirmation-cards', 'tri-color-oled'];
 const LINK_MAP = {
   '6oUeV612EeQN2WVeOxcIE01': 'neon-code',
   'fZucMYh1C6khapn49TcIE00': 'night-terminal',
